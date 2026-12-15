@@ -427,21 +427,19 @@ svg.marks text, .pad-art text { font-family: var(--hand); }
 .panel-text p { margin-top: 24px; max-width: 34ch; }
 .panel-ui { grid-column: 1 / -1; align-self: stretch; min-width: 0; position: relative; background: var(--sheet); color: var(--ink); border-radius: 16px; padding: 18px; min-height: 340px; font-size: var(--s-small); }
 .p-white { background: var(--paper-2); color: var(--ink); }
+/* 10 Dec: the dark-card panel removed (his "Remove it"), so three panels: Notes beside the card runs the full width on top,
+   words left and the two pages right on wide screens; the other two share the row under it */
+.panel.p-wide { grid-column: 1 / -1; }
+@media (min-width: 1101px) {
+  .panel.p-wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 64px); }
+  .panel.p-wide .panel-text { grid-column: 1; grid-row: 1 / 3; align-self: center; }
+  .panel.p-wide .panel-ui { grid-column: 2; grid-row: 1 / 3; }
+}
 .p-yellow { background: var(--yellow); color: var(--ink); }
 .p-blue { background: var(--blue); color: var(--blue-ink); }
 .p-ink { background: var(--ink); color: #FFFFFF; }
 .p-blue .panel-text p { color: var(--blue-soft); }
 .p-ink .panel-text p { color: #C9CEDA; }
-/* late-night cards: Card colours set to Dark */
-.ui-night { display: grid; gap: 14px; align-content: start; padding: 20px 22px; }
-.un-menu { justify-self: end; width: min(100%, 220px); display: grid; border-radius: 12px; background: #F3F3F0; padding: 6px; font-size: 14px; }
-.un-menu b { font-size: 12px; font-weight: 600; color: #5B6070; padding: 6px 10px 4px; }
-.un-menu span { padding: 8px 10px; border-radius: 8px; display: flex; justify-content: space-between; }
-.un-menu span.on { background: #FFFFFF; font-weight: 600; }
-.un-menu span.on::after { content: ""; width: 10px; height: 6px; margin-top: 5px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
-.un-card { background: #1E2130; color: #E6E8EF; border-radius: 12px; padding: 18px 20px 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.5; }
-.un-card b { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #FFFFFF; }
-.un-card .hand { color: #F7D046; font-size: 18px; }
 /* cards become pages (kept for when every card can go into a notebook) */
 .ui-addp { display: grid; gap: 16px; align-content: start; padding: 20px 22px; }
 .ap-head { display: grid; gap: 10px; }
@@ -494,23 +492,50 @@ svg.laser { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
 .ui-faces span { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--ink); margin-right: -8px; box-shadow: 0 0 0 3px #FFFFFF; } /* taste-skill-ignore: edge inside a data-ui app fragment */
 .ui-faces .ui-who { width: auto; height: auto; border-radius: 0; box-shadow: none; margin-left: 20px; font-weight: 500; color: #5B6070; background: none; } /* taste-skill-ignore: edge inside a data-ui app fragment */
 
-/* ============ GET CARD SYNC: one tile per computer ============ */
-.get { padding-block: var(--gap-section); }
-.get-head h2 { font-size: var(--s-head); }
-.get-grid { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); align-items: stretch; }
-.os { border-radius: var(--r); padding: clamp(28px, 3.6vw, 52px); display: grid; gap: 18px; justify-items: start; align-content: start; }
-.os:first-child { background: var(--blue); color: var(--blue-ink); }
-.os:last-child { background: var(--ink); color: #FFFFFF; }
-.os img { width: 88px; height: 88px; border-radius: 20px; }
-.os h3 { font-size: var(--s-lead); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-top: 6px; }
-.os > p { max-width: 42ch; }
-.os:first-child > p:not(.os-soon) { color: var(--blue-soft); }
-.os:last-child > p:not(.os-soon) { color: #C9CEDA; }
-.facts { width: 100%; margin-top: 4px; }
-.facts li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); align-items: baseline; gap: 20px; padding: 9px 0; }
-.facts li > span:first-child { font-weight: 600; }
-.os-soon { margin-top: 6px; font-size: var(--s-lead); font-weight: 600; letter-spacing: -0.015em; }   /* plain words, nothing to tap (his ask 4 Nov) */
-.os-then { margin-top: -10px; }   /* the AirDrop line sits under "Coming soon" (his ask 16 Nov); its See how opens the card guide at step 2, where "From a Mac" is */
+/* ============ CARD SYNC (layout from site/v4, his 10 Dec ask): on the paper-2 band, the real Card Sync window beside
+   the words; from 1200 px wide (landscape) the words sit beside the window and the iPad corner beside the steps, where
+   the window's 14 px text still reads at 10 px or more ============ */
+.get { background: var(--paper-2); padding-block: var(--gap-band); }
+.get .wrap > * { grid-column: 1 / 13; min-width: 0; }
+.cs-title h2 { font-size: var(--s-head); }
+.cs-lead { margin-top: var(--h-gap); max-width: 30ch; font-size: var(--s-lead); line-height: 1.35; }
+.cs-pro { margin-top: 16px; max-width: 40ch; font-weight: 600; }
+.cs-get { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.cs-get p, .cs-mac { max-width: 34ch; font-size: var(--s-small); line-height: 1.45; color: var(--ink-soft); }
+.cs-mac { margin-top: 16px; max-width: 44ch; }
+.get .cs-badge { display: inline-block; width: auto; max-width: none; margin: 0; line-height: 0; }
+.get .cs-badge img { display: block; width: auto; height: 48px; }
+.get .cs-badge:focus-visible { outline-color: var(--ink); }   /* on the light band a white ring would not show */
+.get figure img { width: 100%; height: auto; border-radius: 14px; background: #FBF7EE; }   /* #FBF7EE: the window's own colour while it loads */
+.get figcaption { margin-top: 10px; font-size: var(--s-small); font-weight: 600; color: var(--ink-soft); }
+.cs-shot, .cs-code, .cs-ipad { margin-top: 40px; }
+.cs-shot { max-width: 1000px; }
+.cs-code, .cs-ipad { max-width: 30rem; }
+.cs-code { display: none; }
+.cs-steps { margin-top: 48px; display: grid; gap: 28px; max-width: 46rem; }
+.cs-steps h3 { display: flex; align-items: center; gap: 12px; font-size: var(--s-lead); letter-spacing: -0.02em; line-height: 1.15; }
+.cs-n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: var(--blue-ink); display: grid; place-items: center; font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+.cs-steps p { margin-top: 8px; max-width: 52ch; line-height: 1.5; }
+.cs-notes { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px var(--col-gap); max-width: 62rem; line-height: 1.5; color: var(--ink-soft); }
+.cs-notes b { font-weight: 600; color: var(--ink); }
+@media (min-width: 1200px) and (orientation: landscape) {
+  .get .cs-title { grid-row: 1; }
+  .get .cs-head { grid-column: 1 / 5; grid-row: 2; align-self: center; margin-top: 40px; }   /* the window's top margin too, so the two centre on each other */
+  .cs-lead { margin-top: 0; }
+  .get .cs-shot { grid-column: 5 / 13; grid-row: 2; max-width: none; }
+  .get .cs-ipad { grid-column: 1 / 5; grid-row: 3; margin-top: 72px; max-width: none; align-self: start; }
+  .get .cs-steps { grid-column: 6 / 13; grid-row: 3; margin-top: 72px; align-self: start; }
+  .get .cs-notes { grid-row: 4; margin-top: 72px; }
+}
+@media (max-width: 767.98px) { .cs-shot { display: none; } .cs-code { display: block; } }
+@media (max-width: 520px) {
+  .cs-notes { grid-template-columns: minmax(0, 1fr); margin-top: 32px; gap: 12px; }
+  .cs-code, .cs-ipad { margin-top: 24px; }
+  .cs-steps { margin-top: 32px; gap: 20px; }
+  .cs-get { margin-top: 20px; gap: 10px 16px; }
+  .cs-mac { margin-top: 12px; }
+  .cs-steps p, .cs-notes { font-size: var(--s-small); line-height: 1.45; }
+}
 /* Microsoft's own badge, unchanged (get.microsoft.com, white version): never redraw or recolour it */
 .store-badge { display: block; width: 100%; max-width: 220px; margin-top: 8px; border-radius: 6px; }   /* the rise-in moves this link, so hover moves the picture inside it */
 .store-badge img { transition: transform .18s ease; }
@@ -519,18 +544,8 @@ svg.laser { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
 .app-badge { max-width: 150px; margin: 0 0 30px; }   /* Apple's App Store badge (launch day) */
 .acts .app-badge { margin: 0; align-self: center; }   /* next to the café button: the same middle line */
 .app-badge:focus-visible { outline-color: var(--ink); }   /* 4 Dec audit: the App Store badges sit on light paper, where a white ring did not show */
-.os .store-badge img { display: block; width: 100%; height: auto; border-radius: 0; }   /* height follows width: never squash it on a narrow phone */
-.get-alt { grid-column: 1 / 13; margin-top: 36px; max-width: 64ch; }
 
 /* ============ PRIVATE: an ink field with four plain promises ============ */
-.private { background: var(--ink); color: #FFFFFF; padding-block: var(--gap-band); }
-.priv-h { grid-column: 1 / 13; font-size: var(--s-display); max-width: 16ch; line-height: .94; letter-spacing: -0.045em; }
-.priv-list { grid-column: 1 / 13; margin-top: 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px var(--col-gap); font-size: var(--s-lead); line-height: 1.3; color: #C9CEDA; }
-.priv-list li { max-width: 30ch; }
-.priv-list b { color: #FFFFFF; font-weight: 600; }
-.priv-more { grid-column: 1 / 13; margin-top: 44px; color: #C9CEDA; }
-.priv-link { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
-.priv-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
 /* ============ TRY-IT DEMOS: shared parts ============ */
 .demo-head h2 { font-size: var(--s-head); max-width: 16ch; }
@@ -669,8 +684,6 @@ svg.laser { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
   .panel { row-gap: 32px; }   /* was width: 84vw from the old sideways track: at 1024 px the 2 x 2 grid ran 360 px off the screen */
   .panel-text, .panel-ui { grid-column: 1 / -1; }
   .panel-text h3 { max-width: 16ch; }
-  .get-grid { grid-template-columns: 1fr; }
-  .priv-list { grid-template-columns: 1fr; }
   .all-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
@@ -700,7 +713,9 @@ svg.laser { position: absolute; inset: 0; width: 100%; height: 100%; pointer-eve
   .facts li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  /* 10 Dec: transition none, not a .01ms duration. A duration on every element gave every property (font size, width)
+     a tiny transition, so a script that changed a size and measured at once read the old size (the price fit missed) */
+  *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; }
   .live-stroke, .ui-live::before { animation: none; }
   #radioNotes { animation: none; }   /* 4 Dec audit: the radio's note kept jumping (a short animation still repeats forever) */
   .hero-stage video { transition: none; }
@@ -1006,7 +1021,6 @@ svg.c2-loop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-e
 /* 11 Nov 2026 (his "make the website more good and simple"): the card guide's short steps and "Show the full guide"
    are on every screen now. The full guide is all there, one tap away. To show it open on computers again, move these
    rules back inside the phone block below. */
-.get-phone { display: none; }
 .make-short { display: block; grid-column: 1 / 7; grid-row: 2; margin-top: 48px; }
 .make-short-steps { display: grid; gap: 14px; counter-reset: ms; max-width: 50ch; }
 .make-short-steps li { counter-increment: ms; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: baseline; line-height: 1.45; }
@@ -1024,57 +1038,9 @@ svg.c2-loop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-e
 }
 @media (max-width: 520px) {
   .make-short { margin-top: 40px; }
-  .get-phone { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; grid-column: 1 / 13; background: var(--blue); color: var(--blue-ink); border-radius: var(--r); padding: 22px 20px; }
-  .get-phone img { width: 56px; height: 56px; border-radius: 14px; }
-  .get-phone h3 { font-size: var(--s-lead); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-  .get-phone p { margin-top: 6px; color: var(--blue-soft); }
-  .get-phone .store-badge { margin-top: 14px; max-width: 205px; }
-  .get-phone .store-badge img { display: block; width: 100%; height: auto; border-radius: 0; }
-  .get-head > p, .get-grid, .sync-how { display: none; }
-  .panel.ph-hide { display: none; }                             /* phones hide Notes beside the card and Voice on. Page on.; they show Late-night cards and Find what you wrote */
+  .panel.ph-hide { display: none; }                             /* (the whole #side band is hidden on phones; this older rule is kept harmless) */
 }
 
-/* ---------- Card Sync with the iPad: the window, the iPad's connect sheet, the steps ---------- */
-.sync-how { grid-column: 1 / 13; margin-top: clamp(140px, 12vw, 176px); }
-.sync-head { display: grid; justify-items: center; text-align: center; }
-.sync-h { font-size: var(--s-head); letter-spacing: -0.035em; max-width: 14ch; }
-.sync-head .sync-note { margin-top: var(--h-gap); max-width: var(--measure); }
-.sync-demo { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: center; background: var(--paper-2); border-radius: var(--r); padding: clamp(16px, 2.4vw, 32px); }
-.sd-pc, .sd-ipad { background: #FFFFFF; border-radius: 14px; padding: 14px 16px 18px; display: grid; gap: 10px; font-size: 14px; min-width: 0; }
-.sd-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
-.sd-bar b { font-size: 15px; }
-.sd-on { padding: 4px 10px; border-radius: 999px; background: #DDEFE3; color: #22603D; font-weight: 600; }
-.sd-ipad .sd-bar span { color: var(--red); }
-.sd-ipad .sd-go { font-weight: 600; }
-.sd-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.sd-pair span { background: #F3F3F0; border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; }
-.sd-pair small, .sd-ipad small { font-size: 12px; color: #5B6070; }
-.sd-pair b { font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-.sd-cards { display: grid; gap: 6px; }
-.sd-cards span { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; background: #F7F7F5; overflow-wrap: anywhere; }
-.sd-cards i { flex: none; font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FDF3CE; color: #5E4C14; }
-.sd-cards i.ok { background: #DDEFE3; color: #22603D; }
-.sd-wifi > span { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--blue); color: #FFFFFF; font-weight: 600; font-size: 14px; text-align: center; line-height: 1.2; padding: 10px; }
-.sd-field { background: #F3F3F0; border-radius: 10px; padding: 10px 12px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
-.sd-field em { font-style: normal; font-weight: 500; color: #5B6070; }
-.sync-steps { margin-top: var(--head-after); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); counter-reset: ss; }
-.sync-steps li { counter-increment: ss; display: grid; gap: 10px; align-content: start; line-height: 1.45; max-width: 40ch; }
-.sync-steps li::before { content: counter(ss); width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #FFFFFF; display: grid; place-items: center; font-weight: 700; }
-.sync-steps b { display: block; font-weight: 600; margin-bottom: 4px; }
-.sync-know { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
-.sync-know li { line-height: 1.45; max-width: 40ch; }
-.sync-know b { display: block; font-weight: 600; margin-bottom: 6px; }
-@media (max-width: 1100px) {
-  .sync-know { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 820px) {
-  .sync-demo { grid-template-columns: minmax(0, 1fr); }
-  .sd-wifi { justify-self: center; }
-  .sd-wifi > span { width: auto; height: auto; padding: 8px 16px; border-radius: 999px; }
-}
-@media (max-width: 820px) {
-  .sync-steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-}
 
 /* ---------- Two cafés: both of the app's cafés, to step inside (an example: pretend students, nothing leaves the page) ---------- */
 .cafes { padding-block: var(--gap-section); }
@@ -1106,6 +1072,7 @@ svg.c2-loop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-e
 .cafe-card .btn { align-self: flex-start; margin-top: auto; }
 .cafes-note { grid-column: 1 / 13; justify-self: center; text-align: center; text-wrap: balance; margin-top: 32px; max-width: 70ch; color: var(--ink-soft); font-size: var(--s-small); }
 .cafes-note b { color: var(--ink); font-weight: 600; }
+.cafes-rules { margin-top: 10px; }   /* 10 Dec: the café rules from the old privacy band, small, under the cafés */
 /* ---------- PHONES ONLY: What Lekhin can do, in the place of Two cafés (the owner, 8 Dec 2026: "in the mobile website
    remove Cafe and instead add the Visualization of the niche features of the app"). Six real screens of the App Store
    build (web-shots run 2, 4 Dec: iPad Pro 13-inch simulator, only the four starter lessons and the demo notebook),
@@ -1178,7 +1145,7 @@ html.cafe-open { overflow: hidden; }
   .faq { margin-top: 0; }
   .cta { padding-top: 96px; padding-bottom: 72px; }
   .hero-copy h1 { font-size: 10.5vw; }
-  .cafe-head h2, .pine-head h2, .priv-h, .cta h2, .make-head h2, .circ .demo-head h2 { line-height: 1; }
+  .cafe-head h2, .pine-head h2, .cta h2, .make-head h2, .circ .demo-head h2 { line-height: 1; }
   .index { grid-auto-flow: row; grid-template-columns: repeat(3, auto); justify-content: stretch; justify-items: stretch; gap: 8px; overflow: visible; padding-bottom: 0; }   /* three tabs, one row */
   .index button { min-height: 48px; padding: 0 10px; border-radius: 999px; background: var(--paper-2); font-size: clamp(0.9375rem, 4.6vw, 1.125rem); text-align: center; color: var(--ink); }
   .index button:hover { transform: none; }
@@ -1202,7 +1169,7 @@ html.cafe-open { overflow: hidden; }
    and the last section. iPads and computers (wider than 520 px) keep everything. The hidden parts stay in the page,
    so search engines and the release-day scripts still find them. */
 @media (max-width: 520px) {
-  #film, #cafe, #pine, #radio, #write, #side, #circle, #private-notes, #tools, #sounds { display: none !important; }
+  #film, #cafe, #pine, #radio, #write, #side, #circle, #tools, #sounds { display: none !important; }
   .foot nav a[href="#cafe"], .foot nav a[href="#write"], .foot nav a[href="#side"], .foot nav a[href="#sounds"] { display: none !important; }
   /* round 2 (his "do that"): the iPad line under the App Store buttons; no moving card demo (the numbered steps say it);
      two points per café card; no doodle under the hero (its line above stays) */
@@ -1291,152 +1258,84 @@ html.cafe-open { overflow: hidden; }
   .hero-nav .side { gap: 10px; font-size: 16px; }
   .hero-nav .side a.cardsync-btn { padding: 0 12px; }
 }
-/* ============ PRICING (version 1.1): Free and Lekhin Pro on the highlighter field ============
-   Every rule starts with .pricing, so nothing reaches the rest of the page. Each visitor sees the prices Apple set for
-   their country (pricing.js); the markup holds the US prices. Pro is a café menu board: two price rows with dotted
-   leaders. (The red pen circles around the launch prices were taken out on 4 Dec, his ask.) */
+/* ============ PRICING (version 1.1; layout from site/v4, his 10 Dec ask): Free and Lekhin Pro as two cards on the
+   highlighter field, each price at the top of its card in a named tile. Every rule starts with .pricing or .pr-, so
+   nothing reaches the rest of the page. Each visitor sees the prices Apple set for their country (pricing.js); the
+   markup holds the US prices. (The red pen circles were taken out on 4 Dec, the Free-or-Pro tap list on 10 Dec.) */
 .pricing { background: var(--yellow); color: var(--ink); padding-block: var(--gap-band); }
-.pricing-head { grid-column: 1 / 13; display: grid; justify-items: center; text-align: center; margin-bottom: var(--head-after); }
+.pricing-head { grid-column: 1 / 13; }
 .pricing-head h2 { font-size: var(--s-head); max-width: 15ch; }
-.pricing-head > p { margin-top: var(--h-gap); max-width: 44ch; font-size: var(--s-lead); line-height: 1.35; text-wrap: balance; }
-
-/* two cards: Free (5 columns) and Pro (7 columns), the same height */
-.pricing-plans { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--col-gap); }
-.pricing-card { display: flex; flex-direction: column; min-width: 0; background: var(--sheet); border-radius: var(--r); padding: clamp(24px, 2.6vw, 38px); }
-.pricing-card.is-free { grid-column: 1 / 6; }
-.pricing-card.is-pro { grid-column: 6 / 13; }
-.pricing-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; }
-.pricing-top h3 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
-.pricing-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px; border-radius: 999px; background: var(--yellow); font-size: var(--s-small); font-weight: 600; white-space: nowrap; }
-.pricing-chip.is-quiet { background: var(--paper-2); }
-.pricing-num { display: inline-block; font-size: clamp(2.75rem, 1.7rem + 2.4vw, 4rem); font-weight: 600; letter-spacing: -0.045em; line-height: .9; font-variant-numeric: tabular-nums; }
-.pricing-per { font-weight: 500; line-height: 1.2; color: var(--ink-soft); }
-.pricing-amount { margin-top: 28px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
-.pricing-note { margin-top: 8px; max-width: 40ch; font-size: var(--s-small); line-height: 1.45; color: var(--ink-soft); }
-.pricing-note b { font-weight: 600; color: var(--ink); }
-.pricing-what { margin-top: 28px; padding-top: 24px; border-top: 2px solid var(--paper-2); }
-.pricing-lead { margin-bottom: 12px; font-size: var(--s-small); font-weight: 600; }
-.pricing-list { display: grid; gap: 10px; font-size: 1rem; line-height: 1.4; }
-.pricing-list.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
-.pricing-list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; align-items: start; }
-.pricing-list li::before { content: ""; width: 12px; height: 6.5px; margin: 6px 0 0 2px; border-left: 2.5px solid var(--red); border-bottom: 2.5px solid var(--red); transform: rotate(-45deg); }   /* the red tick of the hero's plan */
-.pricing-act { margin-top: auto; padding-top: 30px; }
-.pricing-act .btn { width: 100%; }
-.pricing .btn.pricing-line { background: none; color: var(--ink); border: 2px solid var(--ink); }
-.pricing .btn.pricing-line:hover { background: var(--ink); color: #FFFFFF; }
-
-/* the menu board: "Yearly ........ ₹399 a year" */
-.pricing-menu { margin-top: 18px; }
-.pricing-opt { padding: 22px 0 24px; }
-.pricing-opt + .pricing-opt { border-top: 2px solid var(--paper-2); }
-.pricing-board { display: flex; align-items: baseline; gap: 12px; }
-.pricing-opt-name { font-size: var(--s-lead); font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
-.pricing-dots { flex: 1 1 auto; min-width: 20px; height: 0; border-bottom: 3px dotted #8A90A0; transform: translateY(-0.3em); }
-.pricing-board .pricing-per { white-space: nowrap; }
-.pricing-ring { position: relative; display: inline-block; }
-.pricing-month { margin-top: 10px; font-size: var(--s-small); color: var(--ink-soft); }
-.pricing-month + .pricing-note { margin-top: 2px; }
-.pricing-opt-foot { margin-top: 8px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
-.pricing-opt-text { flex: 1 1 18rem; min-width: 0; }
-.pricing-opt-foot .btn { flex: none; }
-.pricing-card.is-pro .pricing-what { margin-top: 4px; }
-
-.pricing-fine { grid-column: 1 / 13; margin-top: 24px; text-align: center; font-size: var(--s-small); color: var(--yellow-soft); text-wrap: balance; }
-
-/* Free or Pro? the checker on the right; its heading and the promise stay beside it on the left (sticky, like the FAQ head) */
-.pricing-more { grid-column: 1 / 13; margin-top: clamp(72px, 8vw, 120px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
-.pricing-aside { grid-column: 1 / 6; grid-row: 1; align-self: start; position: sticky; top: 40px; }
-.pricing-side h3 { font-size: clamp(1.75rem, 1rem + 1.7vw, 2.6rem); }
-.pricing-side > p { margin-top: 16px; max-width: 30ch; font-size: var(--s-lead); line-height: 1.35; }
-.pricing-promise { margin-top: 40px; }
-.pricing-promise-box { max-width: 26em; padding: clamp(22px, 2.4vw, 30px); border-radius: var(--r); background: rgba(255, 255, 255, .5); font-size: var(--s-lead); line-height: 1.35; }
-.pricing-promise-box b { font-weight: 600; }
-.pricing-old { margin-top: 24px; max-width: 38ch; }
-.pricing-small { margin-top: 12px; max-width: 44ch; font-size: var(--s-small); color: var(--yellow-soft); }
-
-.pricing-check { grid-column: 7 / 13; grid-row: 1; align-self: start; background: var(--sheet); border-radius: var(--r); padding: 8px clamp(18px, 2.2vw, 30px) 12px; }
-.pricing-cols, .pricing-feat { display: grid; grid-template-columns: 26px minmax(0, 1fr) 76px 76px; column-gap: 12px; align-items: center; }
-.pricing-cols { padding: 16px 0 4px; font-size: var(--s-small); font-weight: 600; }
-.pricing-cols .is-free, .pricing-cols .is-pro { justify-self: center; padding: 3px 12px 4px; border-radius: 999px; background: var(--paper-2); }
-.pricing-cols .is-pro { background: var(--yellow); }
-.pricing-group { padding: 18px 0 6px; font-size: var(--s-small); font-weight: 600; color: var(--ink-soft); }
-.pricing-row { border-top: 2px solid var(--paper-2); }
-.pricing-feat {
-  width: 100%; min-height: 54px; padding: 8px 0; border: 0; background: none; cursor: pointer;
-  text-align: left; font-weight: 500; line-height: 1.3;
+.pricing-head > p { margin-top: var(--h-gap); max-width: 40ch; font-size: var(--s-lead); line-height: 1.35; }
+.pr-plans { grid-column: 1 / 13; margin-top: var(--head-after); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--col-gap); align-items: stretch; }
+.pr-plan { display: flex; flex-direction: column; min-width: 0; border-radius: var(--r); padding: clamp(24px, 2.8vw, 40px); }
+.pr-free { background: var(--sheet); }
+.pr-pro { background: var(--ink); color: #FFFFFF; }
+.pr-plan h3 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); letter-spacing: -0.03em; line-height: 1.05; }
+.pr-sub { margin-top: 8px; color: var(--ink-soft); }
+.pr-tiles { margin-top: 20px; display: grid; gap: 12px; align-content: start; }
+.pr-pro .pr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pr-tile { min-width: 0; border-radius: 14px; padding: 16px 20px 18px; background: var(--paper-2); }
+.pr-free .pr-tile { max-width: 22rem; }
+.pr-pro .pr-tile { background: rgba(255, 255, 255, .08); }
+.pr-tname { font-size: var(--s-small); font-weight: 600; color: var(--ink-soft); }
+.pr-price { margin-top: 6px; font-size: clamp(2.75rem, 1.7rem + 2.4vw, 4rem); font-weight: 600; line-height: .95; letter-spacing: -0.045em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pr-per { margin-top: 4px; font-weight: 600; }
+.pr-tnote { margin-top: 8px; font-size: var(--s-small); line-height: 1.45; color: var(--ink-soft); }
+.pr-plan .btn { margin-top: 24px; align-self: flex-start; }
+.pricing .btn.pr-line { background: none; color: var(--ink); border: 2px solid var(--ink); }
+.pricing .btn.pr-line:hover { background: var(--ink); color: #FFFFFF; }
+.pr-pro :focus-visible { outline-color: var(--yellow); }   /* the red ring is weak on the ink card */
+/* 10 Dec (his asks): the launch offer. A big yellow "Launch offer" tag beside "Lekhin Pro", and each Pro price's normal
+   price struck through right after the big price, at half its size, for every country (data-price="*-normal"). The
+   struck price is inside .pr-price, so pricing.js fits the two together. Both go with data-launch="off". */
+.pr-pro h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pr-offer { font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1; padding: 8px 16px; border-radius: 999px; background: var(--yellow); color: var(--ink); white-space: nowrap; }
+.pr-was { margin-left: .22em; font-size: .5em; letter-spacing: -0.02em; }
+.pricing[data-was="below"] .pr-was { display: table; margin: .2em 0 0; }   /* its own line, as wide as its text */
+.pr-was s { color: #C9CEDA; font-weight: 600; text-decoration-line: line-through; text-decoration-color: var(--red); text-decoration-thickness: .09em; }
+.pr-note { margin-top: 10px; max-width: 46ch; font-size: var(--s-small); line-height: 1.45; color: var(--ink-soft); }
+.pr-pro .pr-sub, .pr-pro .pr-tname, .pr-pro .pr-tnote, .pr-pro .pr-note { color: #C9CEDA; }
+.pr-what-lead { margin-top: 28px; font-weight: 600; }
+.pr-what { margin-top: 12px; display: grid; gap: 10px; max-width: 40ch; line-height: 1.4; }
+.pr-what li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; align-items: start; }
+.pr-what li::before { content: ""; width: 12px; height: 6.5px; margin: 6px 0 0 2px; border-left: 2.5px solid var(--red); border-bottom: 2.5px solid var(--red); transform: rotate(-45deg); }   /* the red tick of the hero's plan */
+.pr-pro .pr-what li::before { border-color: var(--yellow); }
+.pr-phone { display: none; }
+.pricing-fine { grid-column: 1 / 13; margin-top: 32px; max-width: 72ch; color: var(--yellow-soft); }
+.pricing-fine p + p { margin-top: 8px; }
+/* side by side: the two cards share their rows, so the names, prices, buttons and lists line up across them */
+@media (min-width: 900px) and (orientation: landscape) {
+  .pr-plans { grid-template-rows: repeat(7, auto); row-gap: 0; }
+  .pr-plan { display: grid; grid-row: span 7; grid-template-rows: subgrid; align-content: start; }
+  .pr-plan .btn { justify-self: start; align-self: start; }
 }
-.pricing-feat i { position: relative; width: 26px; height: 26px; border-radius: 50%; background: var(--paper-2); transition: transform .3s var(--ease), background-color .2s; }
-.pricing-feat i::before, .pricing-feat i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; border-radius: 2px; background: var(--ink); transform: translate(-50%, -50%); }
-.pricing-feat i::after { transform: translate(-50%, -50%) rotate(90deg); }
-.pricing-feat:hover i, .pricing-feat[aria-expanded="true"] i { background: var(--yellow); }
-.pricing-feat[aria-expanded="true"] i { transform: rotate(45deg); }
-.pricing-name { min-width: 0; }
-.pricing-mark { justify-self: center; position: relative; }
-.pricing-mark.is-yes, .pricing-mark.is-no { width: 26px; height: 26px; border-radius: 50%; }
-.pricing-mark.is-yes { background: var(--ink); }
-.pricing-mark.is-yes::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 5px; border-left: 2.2px solid #FFFFFF; border-bottom: 2.2px solid #FFFFFF; transform: translate(-50%, -70%) rotate(-45deg); }
-/* "not on this plan": a ring and a dash in ink-soft, 7:1 on white (was a grey dash on grey, about 2.7:1) */
-.pricing-mark.is-no { box-shadow: inset 0 0 0 2px var(--ink-soft); } /* taste-skill-ignore: the ring is the mark itself */
-.pricing-mark.is-no::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 2.4px; border-radius: 2px; background: var(--ink-soft); transform: translate(-50%, -50%); }
-.pricing-mark.is-val { font-size: 14px; font-weight: 600; white-space: nowrap; }
-.pricing-why { max-width: 46ch; padding: 0 0 16px 38px; font-size: var(--s-small); line-height: 1.45; color: var(--ink-soft); }
-.pricing-why:not([hidden]) { animation: pricing-why-in .35s var(--ease); }
-@keyframes pricing-why-in { from { opacity: 0; transform: translateY(-6px); } }
-
+@media (max-width: 899.98px), (orientation: portrait) { .pr-plans { grid-template-columns: minmax(0, 1fr); } }
 /* launch weeks over: data-launch="off" on the section hides the launch lines */
 .pricing[data-launch="off"] [data-launch-only] { display: none !important; }
-/* LONG PRICES (4 Dec, prices per country): pricing.js measures each price row and sets data-long when one does not fit
-   its card (COP 69,900, MX$399 on a phone), so the big numbers step down and the row fits */
-.pricing[data-long="1"] .pricing-num { font-size: clamp(2.3rem, 1.4rem + 2vw, 3.3rem); }
-.pricing[data-long="2"] .pricing-num { font-size: clamp(1.95rem, 1.2rem + 1.6vw, 2.7rem); }
-@media (max-width: 520px) {   /* phones: a long price goes under its name, without the dotted leader */
-  .pricing[data-long] .pricing-board { flex-wrap: wrap; row-gap: 4px; }
-  .pricing[data-long] .pricing-opt-name { flex: 1 0 100%; }
-  .pricing[data-long] .pricing-dots { display: none; }
-}
-@media (max-width: 374px) {   /* the smallest phones (320 px): every price goes under its name */
-  .pricing-board { flex-wrap: wrap; row-gap: 4px; }
-  .pricing-opt-name { flex: 1 0 100%; }
-  .pricing-dots { display: none; }
-}
-
-/* iPad and small laptops: the two cards stacked, Free with its list on the right */
-@media (max-width: 1100px) {
-  .pricing-card.is-free, .pricing-card.is-pro { grid-column: 1 / 13; }
-}
-@media (min-width: 821px) and (max-width: 1100px) {
-  .pricing-card.is-free { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); align-content: start; }
-  .pricing-card.is-free > * { grid-column: 1; }
-  .pricing-card.is-free .pricing-what { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; padding-top: 0; border-top: 0; }
-}
-@media (max-width: 820px) {
-  .pricing-plans { row-gap: 16px; }
-  .pricing-list.is-two { grid-template-columns: minmax(0, 1fr); }
-  .pricing-opt-foot .btn { width: 100%; }
-  .pricing-board { gap: 8px; }
-  .pricing-fine { margin-top: 20px; }
-  .pricing-more { margin-top: 72px; }
-  /* phones: heading, then the checker, then the promise (it has nothing to tab to, so focus order is unchanged) */
-  .pricing-aside { display: contents; }
-  .pricing-side, .pricing-check, .pricing-promise { grid-column: 1 / 13; grid-row: auto; }
-  .pricing-side { order: 1; }
-  .pricing-check { order: 2; margin-top: 24px; padding: 0 16px 8px; }
-  .pricing-promise { order: 3; margin-top: 24px; }
-  .pricing-cols { position: sticky; top: 0; z-index: 1; padding-top: 14px; background: var(--sheet); }   /* Free / Pro stay in sight down the list */
-  .pricing-cols, .pricing-feat { grid-template-columns: 22px minmax(0, 1fr) 58px 58px; column-gap: 10px; }
-  .pricing-feat i { width: 22px; height: 22px; }
-  .pricing-mark.is-val { font-size: 13px; }
-  .pricing-why { padding-left: 32px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pricing-feat i { transition: none; }
-  .pricing-why:not([hidden]) { animation: none; }
-}
-
-/* PHONES ONLY (the owner, 3 Dec 2026: a short phone page, "cards only"): phones get the price cards and the promise
-   (nothing is deleted, the 1.0 line, the yearly renewal line); the "Free or Pro?" tap list stays on iPads and computers. */
+/* LONG PRICES (4 Dec, prices per country): pricing.js measures each price against its tile and sets data-long when one
+   does not fit (COP 69,900, MX$399 on a phone), so the big numbers step down and fit */
+.pricing[data-long="1"] .pr-price { font-size: clamp(2.1rem, 1.4rem + 1.6vw, 3rem); }
+.pricing[data-long="2"] .pr-price { font-size: clamp(1.7rem, 1.15rem + 1.2vw, 2.4rem); }
+/* phones: one card under the other, each tile reads name, then price and "a year" on one line, then its note */
 @media (max-width: 520px) {
-  .pricing-check, .pricing-side { display: none !important; }
+  .pr-plan { padding: 20px; }
+  .pr-pro .pr-tiles { grid-template-columns: minmax(0, 1fr); }
+  .pr-tile { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+  .pr-tname, .pr-tnote { flex-basis: 100%; }
+  .pr-plan .btn { width: 100%; align-self: stretch; }
+  .pr-phone { grid-column: 1 / 13; display: grid; gap: 10px; justify-items: start; margin-top: 20px; }
+  .pr-phone p { font-size: var(--s-small); font-weight: 600; }
+  /* 10 Dec: phones only, tighter spacing so the page stays about 12 screens long (phone_short_test) */
+  .pr-plans { margin-top: 28px; gap: 12px; }
+  .pr-plan { padding: 20px 16px; }
+  .pr-tile { padding: 12px 16px 14px; }
+  .pr-tnote { margin-top: 4px; }
+  .pr-plan .btn { margin-top: 20px; }
+  .pr-what-lead { margin-top: 20px; }
+  .pr-what { margin-top: 10px; gap: 6px; }
+  .pr-what li { gap: 8px; }
+  .pricing-fine { margin-top: 24px; font-size: .9375rem; line-height: 1.45; }   /* the fine print at 15 px */
+  .pr-phone { margin-top: 16px; }
 }
 </style>
 
@@ -2126,6 +2025,7 @@ html.cafe-open { overflow: hidden; }
       </article>
     </div>
     <p class="cafes-note" data-rise>Each café has a button over to the other. Study buddies, chat, private cafés and voice are in the app, with real students.</p>
+    <p class="cafes-note cafes-rules" data-rise><b>A café with rules.</b> An anonymous café account, with no email or password. Café rules for ages 13 and up, a word filter, and Report and Block on every person. Delete the account in the app.</p>
   </div>
 </section>
 <div class="cafe-window" id="cafeWin" hidden role="dialog" aria-modal="true" aria-label="Café">
@@ -2138,14 +2038,13 @@ html.cafe-open { overflow: hidden; }
   <div class="wrap">
     <div class="feats-head" data-group>
       <h2 id="feats-h" data-rise>What Lekhin can do.</h2>
-      <p data-rise>Real screens from the iPad app. Swipe to see all six.</p>
+      <p data-rise>Real screens from the iPad app. Swipe to see all five.</p>
     </div>
-    <ul class="feat-row" tabindex="0" aria-label="Six things Lekhin can do, swipe sideways">
+    <ul class="feat-row" tabindex="0" aria-label="Five things Lekhin can do, swipe sideways">
       <li class="feat"><img src="assets/feat-write.jpg" alt="A topic card in Lekhin with a yellow highlight and a red underline drawn on it, above a water cycle diagram" loading="lazy" width="800" height="1000"><div class="feat-text"><h3>Write on the card</h3><p>Notebooks, cards and PDFs, with the same pens on all of them. Apple Pencil writes; your finger scrolls.</p></div></li>
       <li class="feat"><img src="assets/feat-beside.jpg" alt="A topic card on the left and a squared notebook page pinned beside it on the right, with ink on the page" loading="lazy" width="800" height="1000"><div class="feat-text"><h3>Notes beside the card</h3><p>Open a card on one side and your notebook on the other.</p></div></li>
       <li class="feat"><img src="assets/feat-circle.jpg" alt="A paragraph of a card inside a snapped box, with the buttons Cancel, Add to Clips and Copy under it" loading="lazy" width="800" height="1000"><div class="feat-text"><h3>Circle it. Copy it.</h3><p>Hold the title, then circle any part. Copy it as a picture, or keep it in Clips for later.</p></div></li>
       <li class="feat"><img src="assets/feat-voice.jpg" alt="A voice note pinned on a card, open with a play button, Record again and Delete" loading="lazy" width="800" height="1000"><div class="feat-text"><h3>Voice notes</h3><p>Pin your own voice to a card or page, and play it back before the exam.</p></div></li>
-      <li class="feat"><img src="assets/feat-dark.jpg" alt="A dark topic card, Hide answers under tape, with coloured strips of tape over parts of a diagram" loading="lazy" width="800" height="1000"><div class="feat-text"><h3>Late-night cards</h3><p>Turn a card dark when the room is. Tape hides an answer until you tap it.</p></div></li>
       <li class="feat"><img src="assets/feat-sounds.jpg" alt="The Sounds panel: lo-fi radio, warm brown noise, late-night window rain, a 10 Hz alpha drone and a distant café, each with a switch and a volume slider" loading="lazy" width="800" height="1000"><div class="feat-text"><h3>Study sounds</h3><p>Rain, brown noise, lo-fi radio and more, made inside the app. Mix them; they play on over your notes.</p></div></li>
     </ul>
   </div>
@@ -2415,18 +2314,11 @@ html.cafe-open { overflow: hidden; }
     <div class="wrap">
       <div class="stack-head" data-group>
         <h2 id="side-h" data-rise>Less hunting, more revising.</h2>
-        <p data-rise>Dark cards for late nights, notes beside the card, search that reads your handwriting, and friends who can watch you work.</p>
+        <p data-rise>Notes beside the card, search that reads your handwriting, and friends who can watch you work.</p>
       </div>
     </div>
     <div class="panels" id="panels"><div class="track" id="track" data-group>
-      <article class="panel p-white" data-panel data-rise>
-        <div class="panel-text"><h3>Late-night cards</h3><p>Turn a card dark when the room is. On a card, tap the <span class="nw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="3"/></svg> button (More)</span>, then Card colours, and pick Match iPad, Light or Dark.</p></div>
-        <div class="panel-ui ui-night" data-ui aria-hidden="true">
-          <div class="un-menu"><b>Card colours</b><span>Match iPad</span><span>Light</span><span class="on">Dark</span></div>
-          <div class="un-card"><b>The water cycle</b><p>The sun warms the sea. Water rises as vapour, cools into clouds and falls as rain.</p><p class="hand">it goes round and round</p></div>
-        </div>
-      </article>
-      <article class="panel p-yellow ph-hide" data-panel data-rise>
+      <article class="panel p-yellow p-wide ph-hide" data-panel data-rise>
         <div class="panel-text"><h3>Notes beside the card</h3><p>Open a card on one side and your notebook on the other. Or drag My notes onto any spot, and that spot gets a notebook of its own.</p></div>
         <div class="panel-ui split" data-ui aria-hidden="true">
           <div class="ui-card"><b>The heart</b><p>Four chambers: two atria on top, two ventricles below. Valves stop blood flowing backwards.</p><p>Right side pumps to the lungs, left side to the body.</p></div>
@@ -2578,29 +2470,29 @@ html.cafe-open { overflow: hidden; }
       <div class="make-head" data-group>
         <h2 id="make-h" data-rise>Lecture in. Card out.</h2>
         <p class="make-noai" data-rise><b>No AI inside Lekhin.</b> Make your cards with the AI chat you already use, then bring them in.</p>
-        <p class="make-lede" data-rise>A card is a study page saved as one HTML file (a web page file whose name ends in .html). Lekhin opens it, and you write on it with Apple Pencil. You don't write any code: an AI chat makes the file for you.</p>
+        <p class="make-lede" data-rise>A card is a study page saved as one HTML file (a web page file whose name ends in .html). Lekhin opens it, and you write on it with Apple Pencil. You don't write any code: another AI app makes the file.</p>
         <ul class="make-need" data-rise aria-label="What you need">
           <li><b>Your PDF</b>a lecture, slides, book chapter or notes</li>
-          <li><b>Any AI chat</b>ChatGPT, Claude, Gemini or another</li>
+          <li><b>Another AI app</b>ChatGPT, Claude, Gemini or similar</li>
           <li><b>Lekhin Pro</b>on your iPad</li>
         </ul>
       </div>
       <div class="make-film-col"><figure class="make-film" data-ui>
         <div class="mf-screen" id="mfScreen">
           <div class="mf-top">
-            <div class="mf-chips" role="group" aria-label="Show a step"><button type="button" aria-pressed="true">Lecture</button><button type="button" aria-pressed="false">AI chat</button><button type="button" aria-pressed="false">Add</button><button type="button" aria-pressed="false">Write</button></div>
+            <div class="mf-chips" role="group" aria-label="Show a step"><button type="button" aria-pressed="true">Lecture</button><button type="button" aria-pressed="false">Other AI</button><button type="button" aria-pressed="false">Add</button><button type="button" aria-pressed="false">Write</button></div>
             <div class="mf-bar" aria-hidden="true"><i></i></div>
           </div>
           <div class="mf-s on" aria-hidden="true">
             <div class="mf-chat">
-              <div class="mf-chat-top"><span>AI chat</span><span>New chat</span></div>
+              <div class="mf-chat-top"><span>Other AI app, not Lekhin</span><span>New chat</span></div>
               <div class="mf-pdf" id="mfPdf"><span class="mf-pdf-ic">PDF</span><span><b>Lecture 4.pdf</b><small>Photosynthesis, 18 pages</small></span></div>
               <div class="mf-input"><span class="mf-type" id="mfType">Turn this lecture into one study card, as a single HTML file I can download&hellip;</span><span class="mf-send">Send</span></div>
             </div>
           </div>
           <div class="mf-s" aria-hidden="true">
             <div class="mf-chat">
-              <div class="mf-chat-top"><span>AI chat</span><span>Lecture 4.pdf</span></div>
+              <div class="mf-chat-top"><span>Other AI app, not Lekhin</span><span>Lecture 4.pdf</span></div>
               <div class="mf-msg me" id="mfMe">Turn this lecture into one study card, as a single HTML file I can download&hellip;</div>
               <div class="mf-msg ai" id="mfAi">Here is your study card, in one file.<span class="mf-file"><b>photosynthesis-card.html</b><span class="mf-dl" id="mfDl">Download</span></span></div>
               <div class="mf-saved" id="mfSaved">Saved to Files</div>
@@ -2628,11 +2520,11 @@ html.cafe-open { overflow: hidden; }
             </div>
           </div>
         </div>
-        <figcaption class="mf-cap">The four steps with a pretend lecture. Tap a step to see it.</figcaption>
+        <figcaption class="mf-cap">The four steps with a pretend lecture. The chat is another AI app you use, not part of Lekhin. Tap a step to see it.</figcaption>
       </figure></div>
       <div class="make-short" data-group>
         <ol class="make-short-steps">
-          <li data-rise><span><b>Make the card.</b> Give any AI chat your PDF or lecture and the prompt, then download the .html file it makes.</span></li>
+          <li data-rise><span><b>Make the card.</b> Give your PDF or lecture and the prompt to another AI chat app, then download the .html file it makes.</span></li>
           <li data-rise><span><b>Put it in Lekhin.</b> In the Library, tap <b>+</b> at the top right, then <b>HTML card</b>, and pick the file.</span></li>
           <li data-rise><span><b>Write on it.</b> Write over the card with Apple Pencil.</span></li>
         </ol>
@@ -2641,7 +2533,7 @@ html.cafe-open { overflow: hidden; }
       <div class="make-body" id="makeBody" data-group>
         <h3 class="make-part" data-rise><span>1</span>Make the card</h3>
         <ol class="make-steps">
-          <li data-rise><span>Open any AI chat, on your computer or on your iPad.</span></li>
+          <li data-rise><span>Open another AI chat app you use (not Lekhin), on your computer or on your iPad.</span></li>
           <li data-rise><span>Attach your PDF (a lecture, slides, book chapter or notes), or paste your notes into the chat.</span></li>
           <li data-rise><span>Copy the prompt below and send it with your file.</span></li>
           <li data-rise><span>You get back one file whose name ends in <b>.html</b>. Download it. On an iPad, Safari puts it in Files, in the Downloads folder. If the card opens instead, tap Share, then Save to Files.</span></li>
@@ -2699,53 +2591,30 @@ How to build it:
     </div>
   </section>
 
-  <!-- ============ GET CARD SYNC: simple on purpose (his ask: don't complicate it) ============ -->
+  <!-- ============ CARD SYNC (layout from site/v4, his 10 Dec ask "use ... the Cardsync from this website"): the real
+       Card Sync window beside the words, the iPad's Card updates button, three steps and two notes. Under 768 px the
+       window's own text would read under 10 px, so the code panel, cut from the same picture, takes its place ============ -->
   <section class="get" id="get-sync" aria-labelledby="get-h">
     <div class="wrap">
-      <div class="get-head" data-group>
-        <h2 id="get-h" data-rise>Cards travel. Cables stay home.</h2>
-        <p data-rise>Card Sync is a small window on your PC. Drop cards into it, and your iPad picks them up over your own <span class="nw">Wi-Fi</span>. No cable, no account, no cloud.</p>
+      <div class="cs-title" data-group><h2 id="get-h" data-rise>Cards travel. Cables stay home.</h2></div>
+      <div class="cs-head" data-group>
+        <p class="cs-lead" data-rise>Made a card on your Windows PC? Card Sync sends it to Lekhin on your iPad over your own <span class="nw">Wi-Fi</span>. No cable, no account, no cloud.</p>
+        <p class="cs-pro" data-rise>Card Sync is free. Your iPad needs Lekhin Pro to connect and receive cards. <a class="link" href="#pricing">See the Pro prices</a></p>
+        <div class="cs-get" data-rise><a class="store-badge cs-badge" href="https://apps.microsoft.com/detail/9NTZQ9KDMMHN" target="_blank" rel="noopener"><img src="assets/ms-store-badge.svg" alt="Download Card Sync from the Microsoft Store" width="176" height="48"></a><p>For Windows 10 and 11. On an iPad? Open this page on your PC to get it.</p></div>
+        <p class="cs-mac" data-rise>On a Mac? Card Sync for Mac is coming soon. Till then, cards still travel by AirDrop. <a class="link" href="#put-in-lekhin" data-open-guide>See how</a></p>
       </div>
-      <div class="get-phone" data-group>
-        <img src="assets/sync-icon-pc.png" alt="" width="96" height="96" data-rise>
-        <div data-rise><h3>Card Sync</h3><p>Send cards from your computer to your iPad over your own <span class="nw">Wi-Fi</span>. Free for Windows. To receive cards, your iPad needs Lekhin Pro. The Mac version is coming soon.</p><p>Till then, cards still travel by AirDrop. <a class="link" href="#put-in-lekhin" data-open-guide>See how</a></p><a class="store-badge" href="https://apps.microsoft.com/detail/9NTZQ9KDMMHN" target="_blank" rel="noopener"><img src="assets/ms-store-badge.svg" alt="Download from the Microsoft Store" width="220" height="60"></a></div>
-      </div>
-      <div class="get-grid">
-        <article class="os" data-group>
-          <img src="assets/sync-icon-pc.png" alt="" width="96" height="96" data-rise>
-          <h3 data-rise>Card Sync for Windows</h3>
-          <p data-rise>Free on the Microsoft Store, for Windows 10 and 11. It sends cards to Lekhin Notes for iPad from the <a href="https://apps.apple.com/app/id6831289795">App Store</a>; receiving them needs Lekhin Pro.</p>
-          <ul class="facts" data-rise>
-            <li><span>Add cards</span><span>Click Upload cards, or drag .html files onto the window</span></li>
-            <li><span>Pair your iPad, once</span><span>In Lekhin's Library, tap the round-arrows button <span class="nw">(<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg>Card updates)</span>, then Connect to your PC. Type the <span class="nw">8-digit</span> code the window shows</span></li>
-            <li><span>Sync</span><span>Keep the window open, on the same <span class="nw">Wi-Fi</span>. Your iPad gets the cards when you open Lekhin</span></li>
-          </ul>
-          <a class="store-badge" href="https://apps.microsoft.com/detail/9NTZQ9KDMMHN" target="_blank" rel="noopener" data-rise><img src="assets/ms-store-badge.svg" alt="Download from the Microsoft Store" width="220" height="60"></a>
-        </article>
-        <article class="os" data-group>
-          <img src="assets/sync-icon-mac.png" alt="" width="96" height="96" data-rise>
-          <h3 data-rise>Card Sync for Mac</h3>
-          <p data-rise>The Mac version is still being tested.</p>
-          <p class="os-soon" data-rise>Coming soon</p>
-          <p class="os-then" data-rise>Till then, cards still travel by AirDrop. <a class="link" href="#put-in-lekhin" data-open-guide>See how</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PRIVATE ============ -->
-  <section class="private" id="private-notes" aria-labelledby="priv-h">
-    <div class="wrap">
-      <h2 id="priv-h" class="priv-h" data-rise>Your notes don't leave home.</h2>
-      <ul class="priv-list" data-group>
-        <li data-rise><b>Notes stay on your iPad.</b> Notebooks, cards, ink, PDFs, pictures and voice notes. Nobody sees them unless you show a friend a page.</li>
-        <li data-rise><b>Nothing to sign up for.</b> No ads and no tracking, either.</li>
-        <li data-rise><b>Search without the internet.</b> Your handwriting is read on the iPad itself.</li>
-        <li data-rise><b>Cards stay in their box.</b> After you add a card, it can't see your notes, go online or open websites. A video in it plays only when you tap it.</li>
-        <li data-rise><b>Sync without a cloud.</b> Card Sync talks over your own Wi-Fi with a pairing code. Nothing passes through our servers.</li>
-        <li data-rise><b>A café with rules.</b> An anonymous café account, with no email or password. Café rules for ages 13 and up, a word filter, and Report and Block on every person. Delete the account in the app.</li>
+      <figure class="cs-shot"><img loading="lazy" decoding="async" src="assets/sync-window.jpg" srcset="assets/sync-window-sm.jpg 1200w, assets/sync-window.jpg 2000w" sizes="(min-width: 1200px) and (orientation: landscape) 63vw, 92vw" width="2000" height="1456" alt="The Card Sync window on a Windows PC, in its light look. It says Your iPad is connected and shows the pairing code 4821 7735. Above the card list it says 1 card is waiting for your iPad: Newton's laws of motion says Waiting for iPad, and Photosynthesis and The water cycle say On iPad."><figcaption>Card Sync on a Windows PC: two cards are on the iPad, and one is waiting for it.</figcaption></figure>
+      <figure class="cs-code"><img loading="lazy" decoding="async" src="assets/sync-code.jpg" width="768" height="743" alt="Card Sync on a PC: Your iPad is connected, and the pairing code 4821 7735."><figcaption>Card Sync shows the 8-digit code you type on your iPad.</figcaption></figure>
+      <figure class="cs-ipad"><img loading="lazy" decoding="async" src="assets/sync-ipad.jpg" width="528" height="440" alt="The top left corner of Lekhin's Library on iPad: the round arrows of the Card updates button, above Lekhin Notes, Home and Lesson 1: Topic cards."><figcaption>On the iPad: the round arrows at the top left of the Library open Card updates.</figcaption></figure>
+      <ol class="cs-steps" data-group>
+        <li data-rise><h3><span class="cs-n" aria-hidden="true">1</span>Start it on your PC.</h3><p>Open Card Sync and press Start Card Sync. The window shows an 8-digit code. Keep the window open: closing it turns sync off.</p></li>
+        <li data-rise><h3><span class="cs-n" aria-hidden="true">2</span>Pair your iPad once.</h3><p>In Lekhin's Library, tap Card updates, the round arrows at the top left. Tap Connect to your PC, pick your PC and type the code. Keep both on the same <span class="nw">Wi-Fi</span>. This step needs Lekhin Pro.</p></li>
+        <li data-rise><h3><span class="cs-n" aria-hidden="true">3</span>Drop cards in.</h3><p>Drag .html cards onto the window, or press Upload cards. Each one says Waiting for iPad, then On iPad when Lekhin picks it up. While Lekhin is open, that is usually within a minute.</p></li>
+      </ol>
+      <ul class="cs-notes" data-group>
+        <li data-rise><b>Pair first.</b> A card added before your iPad first connects says Not sent. Upload it again once your iPad has connected.</li>
+        <li data-rise><b>Removing is safe.</b> A card you remove from Card Sync stays on your iPad, with your writing.</li>
       </ul>
-      <p class="priv-more" data-rise>The details are in the <a class="priv-link" href="https://lekhinnotes.com/privacy/">privacy policy</a>.</p>
     </div>
   </section>
 
@@ -2857,125 +2726,51 @@ How to build it:
         <details class="qa-item" data-rise><summary>Can I bring my notes from another app?<i aria-hidden="true"></i></summary>
           <div class="qa-a"><p>Yes, with Lekhin Pro. Export your notebooks from the old app as PDFs, then use Import PDF in Lekhin and keep writing on them.</p></div></details>
         <details class="qa-item" data-rise><summary>How much does it cost, and where do I get it?<i aria-hidden="true"></i></summary>
-          <div class="qa-a"><p>Lekhin Notes is free to download, with no ads. The study café, the 4 lessons and up to 5 notebooks are free, always. Lekhin Pro, yearly (the first week free) or paid once, adds importing PDFs and HTML topic cards, Card Sync, using your own topic cards, sending notes and cards in the café, and as many notebooks as you need. You buy it inside the app, and Apple handles the payment. If your plan ends, nothing is deleted. If you used Lekhin before version 1.1, everything you made stays usable. The prices are <a href="#pricing">just below</a>. Get it on the <a href="https://apps.apple.com/app/id6831289795">App Store</a>, for iPad.</p></div></details>
+          <div class="qa-a"><p>Lekhin Notes is free to download, with no ads. The study café, the 4 lessons and up to 5 notebooks are free, always. Lekhin Pro, yearly (the first week free) or paid once, adds importing PDFs and HTML topic cards, Card Sync, using your own topic cards, sending notes and cards in the café, saving the cards friends send you, and as many notebooks as you need. You buy it inside the app, and Apple handles the payment. If your plan ends, nothing is deleted. If you used Lekhin before version 1.1, everything you made stays usable. The prices are <a href="#pricing">just below</a>. Get it on the <a href="https://apps.apple.com/app/id6831289795">App Store</a>, for iPad.</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- ============ PRICING (version 1.1): Free, Pro Yearly, Pro Lifetime. Each visitor sees the prices Apple set for their
-       country (pricing.js, its table made by make_prices.py); the markup holds the US prices. data-launch="off" ends the launch prices;
-       data-launch-end="15 January" says "after 15 January" instead of "after the launch weeks" ============ -->
+  <!-- ============ PRICING (version 1.1; layout from site/v4, his 10 Dec ask "use Payment layout ... from this website"):
+       Free and Lekhin Pro as two cards on the highlighter field, each price at the top of its card in a named tile. Each
+       visitor sees the prices Apple set for their country (pricing.js, its table made by make_prices.py); the markup holds
+       the US prices. data-launch="off" ends the launch prices; data-launch-end="15 January" says "after 15 January"
+       instead of "after the launch weeks" ============ -->
   <section class="pricing" id="pricing" aria-labelledby="pricing-h" data-launch="on" data-launch-end="" data-country="US">
     <div class="wrap">
       <div class="pricing-head" data-group>
         <h2 id="pricing-h" data-rise>Start free. Add Pro when you need it.</h2>
-        <p data-rise>The study café, the 4 lessons and up to 5 notebooks are free, always. Lekhin Pro adds your own PDFs and topic cards, and as many notebooks as you need.</p>
+        <p data-rise>If Pro ends, nothing is deleted: you can still write in all your notebooks and read your cards.</p>
       </div>
 
-      <div class="pricing-plans" data-group>
-        <article class="pricing-card is-free" aria-labelledby="pricing-free-h" data-rise>
-          <div class="pricing-top"><h3 id="pricing-free-h">Free</h3><span class="pricing-chip is-quiet">No ads</span></div>
-          <p class="pricing-amount"><span class="pricing-num" data-price="free">$0</span> <span class="pricing-per">always</span></p>
-          <p class="pricing-note">Download it and start writing. Nothing to sign up for.</p>
-          <div class="pricing-what">
-            <p class="pricing-lead">What you get</p>
-            <ul class="pricing-list">
-              <li>The study café: rooms, chat, voice and buddies</li>
-              <li>Open the cards friends send you</li>
-              <li>The 4 lessons</li>
-              <li>Up to 5 notebooks, and writing in every notebook you have</li>
-              <li>Backups, plus Report and Block</li>
-            </ul>
-          </div>
-          <div class="pricing-act"><a class="btn pricing-line" href="https://apps.apple.com/app/id6831289795">Download for iPad<span class="vh">, on the App Store</span></a></div>
+      <div class="pr-plans" data-group>
+        <article class="pr-plan pr-free" aria-labelledby="pr-free-h" data-rise>
+          <h3 id="pr-free-h">Free</h3>
+          <p class="pr-sub">Write, search and join the café.</p>
+          <div class="pr-tiles"><div class="pr-tile"><p class="pr-price"><span data-price="free">$0</span></p><p class="pr-per">always</p><p class="pr-tnote">Nothing to sign up for.</p></div></div>
+          <a class="btn pr-line" href="https://apps.apple.com/app/id6831289795">Get it free<span class="vh">, on the App Store</span></a>
+          <p class="pr-note">Opens the App Store. Lekhin is for iPad.</p>
+          <p class="pr-what-lead">What you get:</p>
+          <ul class="pr-what"><li>Up to 5 notebooks, with every pen and tool</li><li>Search your handwriting</li><li>The study café: rooms, chat, voice and buddies</li><li>4 starter lessons, ready to write on</li><li>Open the cards friends send you</li></ul>
         </article>
-
-        <article class="pricing-card is-pro" aria-labelledby="pricing-pro-h" data-rise>
-          <div class="pricing-top"><h3 id="pricing-pro-h">Lekhin Pro</h3><span class="pricing-chip">Two ways to pay</span></div>
-          <div class="pricing-menu">
-            <div class="pricing-opt">
-              <p class="pricing-board"><span class="pricing-opt-name">Yearly</span><span class="pricing-dots" aria-hidden="true"></span><span class="pricing-ring"><span class="pricing-num" data-price="yearly">$9.99</span></span><span class="pricing-per">a year</span></p>
-              <div class="pricing-opt-foot">
-                <div class="pricing-opt-text">
-                  <p class="pricing-month" data-price="yearly-month">about 83¢ a month</p>
-                  <p class="pricing-note"><b>1 week free</b>, then <span data-price="yearly">$9.99</span> a year.</p>
-                  <p class="pricing-note" data-launch-only>Launch price. <span data-price="yearly-normal">$14.99</span> a year <span data-launch-when>after the launch weeks</span>. Launch subscribers keep <span data-price="yearly">$9.99</span> for as long as they stay subscribed.</p>
-                </div>
-                <a class="btn" href="https://apps.apple.com/app/id6831289795">Try a free week<span class="vh">, on the App Store</span></a>
-              </div>
-            </div>
-            <div class="pricing-opt">
-              <p class="pricing-board"><span class="pricing-opt-name">Pay once</span><span class="pricing-dots" aria-hidden="true"></span><span class="pricing-ring"><span class="pricing-num" data-price="lifetime">$17.99</span></span></p>
-              <div class="pricing-opt-foot">
-                <div class="pricing-opt-text">
-                  <p class="pricing-note">One payment. It never renews, so there is nothing to cancel.</p>
-                  <p class="pricing-note" data-launch-only>Launch price. <span data-price="lifetime-normal">$31.99</span> <span data-launch-when>after the launch weeks</span>.</p>
-                </div>
-                <a class="btn" href="https://apps.apple.com/app/id6831289795">Pay once, keep Pro<span class="vh">, on the App Store</span></a>
-              </div>
-            </div>
+        <article class="pr-plan pr-pro" aria-labelledby="pr-pro-h" data-rise>
+          <h3 id="pr-pro-h">Lekhin Pro <span class="pr-offer" data-launch-only>Launch offer</span></h3>
+          <p class="pr-sub">One Pro, two ways to pay.</p>
+          <div class="pr-tiles">
+            <div class="pr-tile"><p class="pr-tname">Yearly</p><p class="pr-price"><span data-price="yearly">$9.99</span><span class="pr-was" data-launch-only><span class="vh">, normally </span><s data-price="yearly-normal">$14.99</s></span></p><p class="pr-per">a year</p><p class="pr-tnote">That's <span data-price="yearly-month">about 83¢ a month</span>. The first week is free.</p></div>
+            <div class="pr-tile"><p class="pr-tname">Pay once</p><p class="pr-price"><span data-price="lifetime">$17.99</span><span class="pr-was" data-launch-only><span class="vh">, normally </span><s data-price="lifetime-normal">$31.99</s></span></p><p class="pr-per">once</p><p class="pr-tnote">It never renews.</p></div>
           </div>
-          <div class="pricing-what">
-            <p class="pricing-lead">Both give you everything in Free, plus</p>
-            <ul class="pricing-list is-two">
-              <li>Import PDFs</li>
-              <li>Import HTML topic cards, with + New or Card Sync from a Windows PC</li>
-              <li>Use your own topic cards</li>
-              <li>Send notes and cards in the café</li>
-              <li>Save the cards friends send you</li>
-              <li>Unlimited notebooks</li>
-            </ul>
-          </div>
+          <a class="btn" href="https://apps.apple.com/app/id6831289795">Get Lekhin, then try Pro free<span class="vh">, on the App Store</span></a>
+          <p class="pr-note">Opens the App Store. You pick Pro inside the app, and Apple takes the payment. The free week comes with Yearly, once per Apple Account.</p>
+          <p class="pr-what-lead">Everything in Free, plus:</p>
+          <ul class="pr-what"><li>Import PDFs and write on them</li><li>Add your own topic cards, and use everything in them</li><li>Get cards from your Windows PC with Card Sync</li><li>Send notes and cards in the café</li><li>Save the cards friends send you</li><li>As many notebooks as you need</li></ul>
         </article>
       </div>
-      <div class="pricing-fine" data-group><p data-rise>Opens the App Store. You choose Pro inside the app.<br><span data-price-where></span>The App Store shows the exact price for your country.</p></div>
-
-      <div class="pricing-more">
-        <div class="pricing-aside">
-          <div class="pricing-side" data-group>
-            <h3 id="pricing-check-h" data-rise>Free or Pro?</h3>
-            <p data-rise>Tap a line to see what it means.</p>
-          </div>
-          <div class="pricing-promise" data-group>
-            <p class="pricing-promise-box" data-rise><b>If your plan ends, nothing is deleted.</b> You keep writing in your notebooks and can still read your cards.</p>
-            <p class="pricing-old" data-rise>Using Lekhin already? Everything you made before version 1.1 stays usable.</p>
-            <p class="pricing-small" data-rise>Pro Yearly renews each year unless you cancel at least 24 hours before it ends.</p>
-          </div>
-        </div>
-
-        <div class="pricing-check" role="group" aria-labelledby="pricing-check-h" data-group>
-          <div class="pricing-cols" aria-hidden="true"><span></span><span></span><span class="is-free">Free</span><span class="is-pro">Pro</span></div>
-          <p class="pricing-group" data-rise>Free, always</p>
-          <ul class="pricing-rows">
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-cafe"><i aria-hidden="true"></i><span class="pricing-name">The study café</span><span class="pricing-mark is-yes"><span class="vh">Free: yes.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-cafe">Rooms, chat, voice and study buddies. The café is free for everyone.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-sent"><i aria-hidden="true"></i><span class="pricing-name">Cards friends send you</span><span class="pricing-mark is-yes"><span class="vh">Free: yes.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-sent">A card a friend sends you in the café opens and works on any plan.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-lessons"><i aria-hidden="true"></i><span class="pricing-name">The 4 lessons</span><span class="pricing-mark is-yes"><span class="vh">Free: yes.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-lessons">The four lessons in Getting started are always free to open and use.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-write"><i aria-hidden="true"></i><span class="pricing-name">Writing in your notebooks</span><span class="pricing-mark is-yes"><span class="vh">Free: yes.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-write">Your notebooks never lock. Open any of them and keep writing.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-backup"><i aria-hidden="true"></i><span class="pricing-name">Backups</span><span class="pricing-mark is-yes"><span class="vh">Free: yes.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-backup">Back up everything to one file in Files, on any plan.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-report"><i aria-hidden="true"></i><span class="pricing-name">Report and Block</span><span class="pricing-mark is-yes"><span class="vh">Free: yes.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-report">Report or block anyone in the café. Safety is never a paid extra.</p></li>
-          </ul>
-          <p class="pricing-group" data-rise>With Lekhin Pro</p>
-          <ul class="pricing-rows">
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-books"><i aria-hidden="true"></i><span class="pricing-name">Notebooks</span><span class="pricing-mark is-val">Up to 5<span class="vh"> on Free.</span></span><span class="pricing-mark is-val">No limit<span class="vh"> on Pro.</span></span></button>
-              <p class="pricing-why" id="pricing-why-books">Make up to 5 notebooks for free. With Pro, make as many as you need.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-pdf"><i aria-hidden="true"></i><span class="pricing-name">Import PDFs</span><span class="pricing-mark is-no"><span class="vh">Free: no.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-pdf">Bring in a PDF and write on its pages with Apple Pencil.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-html"><i aria-hidden="true"></i><span class="pricing-name">Import HTML topic cards</span><span class="pricing-mark is-no"><span class="vh">Free: no.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-html">Tap + New, then HTML card, to add a topic card from Files.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-sync"><i aria-hidden="true"></i><span class="pricing-name">Card Sync</span><span class="pricing-mark is-no"><span class="vh">Free: no.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-sync">Send cards from your Windows PC over your own <span class="nw">Wi-Fi</span>.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-own"><i aria-hidden="true"></i><span class="pricing-name">Your own topic cards</span><span class="pricing-mark is-no"><span class="vh">Free: no.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-own">Open your own topic cards and use everything in them, not just read them.</p></li>
-            <li class="pricing-row" data-rise><button type="button" class="pricing-feat" aria-expanded="true" aria-controls="pricing-why-send"><i aria-hidden="true"></i><span class="pricing-name">Send notes and cards in the café</span><span class="pricing-mark is-no"><span class="vh">Free: no.</span></span><span class="pricing-mark is-yes"><span class="vh">Pro: yes.</span></span></button>
-              <p class="pricing-why" id="pricing-why-send">Pass your notes or a topic card to a friend in the café. The four lessons can always be sent free, and if you had Lekhin before version 1.1, sending notes stays free.</p></li>
-          </ul>
-        </div>
+      <div class="pr-phone"><button type="button" class="btn pr-line" data-send-ipad>Send this page to my iPad</button><p>Lekhin is for iPad. Open this page on your iPad to get it.</p></div>
+      <div class="pricing-fine" data-group>
+        <p data-launch-only data-rise>These are launch prices. They go up to <span data-price="yearly-normal">$14.99</span> a year and <span data-price="lifetime-normal">$31.99</span> once <span data-launch-when>after the launch weeks</span>. Launch subscribers keep <span data-price="yearly">$9.99</span> a year for as long as they stay subscribed.</p>
+        <p data-rise><span data-price-where></span>The App Store shows the final price before you pay. Yearly renews each year unless you cancel at least 24 hours before it ends.</p>
+        <p data-rise>The four lessons can always be sent free, and if you had Lekhin before version 1.1, sending notes stays free.</p>
       </div>
     </div>
   </section>
@@ -3618,7 +3413,7 @@ function lkBuildScene(svg) {
       var id = a.getAttribute('href'); if (id.length < 2) return;
       var t = document.getElementById(id.slice(1)); if (!t) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(t, { offset: 0, duration: 1.2 });
+      if (lenis) { lenis.resize(); lenis.scrollTo(t, { offset: 0, duration: 1.2 }); }   // 10 Dec: measure the page first (pictures may have grown it)
       else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
   });
@@ -4785,7 +4580,7 @@ function lkBuildScene(svg) {
    region of the browser's languages (en-IN, pt-BR); anywhere else, or where the app is not sold, the US prices. The
    markup holds the US prices, so a visitor without JavaScript sees one consistent set. ?prices=IN (any country code), or
    the old ?prices=inr / ?prices=usd, shows that country (for checking). data-launch-end="15 January" on the section
-   dates the launch lines. The feature list starts open in the markup and closes here, so it reads fine without JavaScript.
+   dates the launch lines.
    The table below is made by make_prices.py from Apple's prices; rerun it after changing a price in App Store Connect. */
 (function () {
   'use strict';
@@ -4835,25 +4630,56 @@ function lkBuildScene(svg) {
       : P[plan] && P[plan][launch ? 0 : 1];
     if (v && el.textContent !== v) el.textContent = v;
   });
-  // a price row that does not fit its card (MX$399 on a phone, COP 49,900) steps the big numbers down one size, then
-  // another; on phones data-long also puts the price under its name. Measured, so it holds for any currency and font;
-  // measured again when the fonts arrive and when the screen turns or is resized.
+  // a long price (COP 69,900, MX$399 on a phone) steps the big numbers down one size, then another. Measured against
+  // each tile's content box (its width less its padding), so it holds for any currency and font; measured again when the
+  // fonts arrive and when the screen turns or is resized.
+  // 10 Dec: one measurement, then sums. Each price's width per pixel of type is read once at its present size, and the
+  // step is the biggest size whose width fits. (Flipping data-long and measuring again read the old size in Edge 158,
+  // so a resize could leave a price wider than its tile.) SIZES = the three font-size clamps in the CSS above, in rem
+  // and vw: [smallest, base, + vw, largest]; tools/site_tests/v3_port_test.py checks they match.
+  var SIZES = [[2.75, 1.7, 2.4, 4], [2.1, 1.4, 1.6, 3], [1.7, 1.15, 1.2, 2.4]];
+  // 10 Dec: the struck-through normal price (.pr-was, half the price's size) sits right after the price when the two fit
+  // on one line at some step; when they never do (COP, TRY on a phone), data-was="below" puts it on its own line under
+  // the price and the price alone is fitted. Widths are read from the text (a Range), so the layout mode doesn't matter.
+  function textW(el) { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; }
+  function pick(need, k0, rem, vw) {
+    for (var step = 0; step < SIZES.length; step++) {
+      var s = SIZES[step], size = Math.min(Math.max(s[0] * rem, s[1] * rem + s[2] * vw), s[3] * rem), fits = true;
+      for (var k = 0; k < need.length; k++) if (need[k][k0] * size > need[k][2] - 1) { fits = false; break; }
+      if (fits) return step;
+    }
+    return -1;
+  }
   function fit() {
-    var boards = root.querySelectorAll('.pricing-board');
-    var over = function () {
-      for (var i = 0; i < boards.length; i++) if (boards[i].scrollWidth > boards[i].clientWidth + 1) return true;
-      return false;
-    };
-    root.removeAttribute('data-long');
-    if (over()) { root.setAttribute('data-long', '1'); if (over()) root.setAttribute('data-long', '2'); }
+    var prices = root.querySelectorAll('.pr-price'), need = [];
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, vw = window.innerWidth / 100;
+    for (var i = 0; i < prices.length; i++) {
+      var p = prices[i], t = p.parentNode, cs = getComputedStyle(t), fs = parseFloat(getComputedStyle(p).fontSize);
+      var main = p.querySelector('[data-price]'), was = p.querySelector('.pr-was');
+      var w = main ? textW(main) : textW(p);
+      if (!fs || !w) continue;
+      var ww = was && was.getClientRects().length ? textW(was) / fs + 0.11 : 0;   // + its margin, .22em of half the size
+      need.push([w / fs, w / fs + ww, t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)]);
+    }
+    var step = pick(need, 1, rem, vw), below = step < 0;
+    if (below) { step = pick(need, 0, rem, vw); if (step < 0) step = SIZES.length - 1; }
+    if (below) root.setAttribute('data-was', 'below'); else root.removeAttribute('data-was');
+    if (step) root.setAttribute('data-long', String(step)); else root.removeAttribute('data-long');
   }
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   var fitting = 0;
-  window.addEventListener('resize', function () {
+  function refit() {
     if (fitting) return;
     fitting = (window.requestAnimationFrame || setTimeout)(function () { fitting = 0; fit(); });
-  });
+  }
+  window.addEventListener('resize', refit);
+  // and whenever a price's own box changes size (a new screen width, its tile, the font): the observer only reports
+  // after the page is laid out, so the next fit reads the new sizes in every browser
+  if (window.ResizeObserver) {
+    var watch = new ResizeObserver(refit);
+    each('.pr-price', function (el) { watch.observe(el); });
+  }
   // the fine print names the country the prices are for, from the table's own list (the same words in every browser)
   var where = root.querySelector('[data-price-where]');
   if (where && NAME.hasOwnProperty(cc)) where.textContent = 'Prices for ' + NAME[cc] + '. ';
@@ -4861,17 +4687,34 @@ function lkBuildScene(svg) {
   var end = (root.getAttribute('data-launch-end') || '').trim();
   if (end) each('[data-launch-when]', function (el) { el.textContent = 'after ' + end; });
 
+})();
+</script>
 
-  // Free or Pro? each line opens its own one-line answer (several can be open)
-  function setOpen(btn, on) {
-    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
-    var why = document.getElementById(btn.getAttribute('aria-controls'));
-    if (why) why.hidden = !on;
+<script>
+/* Phones (under the price cards): send this page on to the iPad with the share sheet (AirDrop, Messages...), else copy the link */
+(function () {
+  var b = document.querySelector('[data-send-ipad]');
+  if (!b) return;
+  var label = b.textContent, url = 'https://lekhinnotes.com/';
+  function oldCopy() {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';   // taste-skill-ignore: a hidden copy box, not a rule
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    return ok;
   }
-  each('.pricing-feat', function (btn) {
-    setOpen(btn, false);
-    btn.addEventListener('click', function () { setOpen(btn, btn.getAttribute('aria-expanded') !== 'true'); });
-    btn.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') setOpen(btn, false); });
+  function copy() {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url).then(function () { return true; }, function () { return oldCopy(); });
+    return Promise.resolve(oldCopy());
+  }
+  b.addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ title: 'Lekhin Notes, for iPad', text: 'Handwritten notes for iPad, with a study café inside.', url: url }).catch(function () {}); return; }
+    copy().then(function (ok) {
+      b.textContent = ok ? 'Link copied: open it on your iPad' : 'lekhinnotes.com';
+      setTimeout(function () { b.textContent = label; }, 3200);
+    });
   });
 })();
 </script>
