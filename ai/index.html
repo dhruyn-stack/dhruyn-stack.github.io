@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekhin Notes · Topic Cards from ChatGPT</title>
+<meta name="description" content="Ask ChatGPT for a Topic Card on anything you study and send it to your Lekhin Library on iPad.">
+<link rel="canonical" href="https://lekhinnotes.com/ai/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .soon { display: inline-block; background: var(--wine-soft); color: var(--wine); border-radius: 14px; padding: 10px 16px; margin: 0 0 8px; font-size: 16px; }
+  .steps { list-style: none; padding: 0; margin: 18px 0; counter-reset: step; }
+  .steps > li { counter-increment: step; position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px 20px 72px; margin: 12px 0; }
+  .steps > li::before { content: counter(step); position: absolute; left: 20px; top: 19px; width: 34px; height: 34px; border-radius: 50%; background: var(--wine); color: var(--paper); font: 600 18px/34px var(--sans); text-align: center; }
+  .steps h3 { font: 400 22px/1.25 var(--serif); color: var(--ink); margin: 3px 0 6px; }
+  .steps p { margin: 0 0 8px; }
+  .steps p:last-child { margin-bottom: 0; }
+  .code { display: flex; gap: 6px; margin: 14px 0 12px; }
+  .code span { flex: 0 1 38px; border: 1px solid var(--rule); border-radius: 9px; background: var(--bg); color: var(--ink); font: 600 20px/44px var(--sans); text-align: center; }
+  .code span:nth-child(5) { margin-left: 10px; }
+  .ask { list-style: none; padding: 0; margin: 14px 0; }
+  .ask li { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px 16px 4px 16px; padding: 12px 18px; margin: 10px 0 10px auto; width: fit-content; max-width: 92%; color: var(--ink); }
+  figure { margin: 26px 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }
+  code { overflow-wrap: anywhere; }
+  @media (max-width: 460px) {
+    .steps > li { padding: 18px 16px 18px 16px; }
+    .steps > li::before { position: static; display: block; margin-bottom: 8px; }
+    .code { gap: 4px; } .code span { font-size: 17px; line-height: 38px; } .code span:nth-child(5) { margin-left: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker"><a href="../">Lekhin Notes</a></p>
+  <h1>Topic Cards from ChatGPT</h1>
+  <p class="lede">Ask ChatGPT for a Topic Card on anything you study, and send it to your Lekhin Library on iPad.</p>
+  <p class="soon"><b>Coming with Lekhin 1.3.</b> We are finishing it now, so it is not in the App Store version yet.</p>
+
+  <figure>
+    <img src="topic-card.jpg" alt="A Topic Card about the human brain open in Lekhin on an iPad, with a highlight and a handwritten word on it" width="1400" height="1423">
+    <figcaption>A Topic Card in Lekhin: a study page you can tap through and write on with Apple Pencil.</figcaption>
+  </figure>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>
+      <h3>Add the plugin</h3>
+      <p>In ChatGPT, open <b>Plugins</b>, find <b>Lekhin Notes</b> and tap <b>Connect</b>. A Lekhin page opens and asks for a code.</p>
+    </li>
+    <li>
+      <h3>Type the code from your iPad</h3>
+      <p>In Lekhin, tap the <b>Card prompt</b> icon at the top of the Library, then <b>ChatGPT</b>. Lekhin shows an 8-digit code, like this one:</p>
+      <div class="code" role="img" aria-label="An example code: 4827 1956"><span>4</span><span>8</span><span>2</span><span>7</span><span>1</span><span>9</span><span>5</span><span>6</span></div>
+      <p>Each code works for 1 minute, then Lekhin shows a new one by itself. You link once. No account, email or password.</p>
+    </li>
+    <li>
+      <h3>Ask for a card</h3>
+      <p>Ask in your own words, or paste your notes. Look at the card in the chat and ask for changes. When you like it, ask ChatGPT to send it to Lekhin.</p>
+    </li>
+    <li>
+      <h3>Open it on your iPad</h3>
+      <p>The card waits under <b>Received cards</b> in your Library. Tap <b>Open</b> to read it. To write on it and keep it with your notes, tap <b>Save to my notes</b>, which is part of Lekhin Pro.</p>
+    </li>
+  </ol>
+
+  <h2>Things to ask</h2>
+  <ul class="ask">
+    <li>Make me a Topic Card on the water cycle and send it to Lekhin.</li>
+    <li>Turn these notes into a Topic Card with a 5-question quiz at the end.</li>
+    <li>Make it shorter, then send it to Lekhin.</li>
+    <li>Did my last Topic Card reach Lekhin?</li>
+  </ul>
+  <p>Cards are written by the chat app, not by us, and can contain mistakes. Check what you study against your books and teachers.</p>
+
+  <h2>Common questions</h2>
+  <details><summary>What can the plugin see in Lekhin?</summary>
+    <p>Only the cards it sent. It can add a card to your Library and list the cards it sent in the last 7 days. It can't read, change or delete your notes, your handwriting, your other cards or anything in the café, and it can't send cards to other people.</p></details>
+  <details><summary>Where does a card wait?</summary>
+    <p>On the Lekhin server, only until your iPad picks it up, and 7 days at most. Then it is deleted. The <a href="../privacy/">Privacy Policy</a> has the details.</p></details>
+  <details><summary>A card didn't arrive. What do I do?</summary>
+    <p>Open Lekhin on your iPad and look under <b>Received cards</b>: cards arrive while the app is open. Tap the <b>Card prompt</b> icon and check that ChatGPT shows <b>Linked</b>. After reinstalling Lekhin or on a new iPad, link again. To test the link itself, open <a href="https://plugin.lekhinnotes.com/link">plugin.lekhinnotes.com/link</a> and type a fresh code from Lekhin to send a test card. If ChatGPT says a card was not sent, ask it to fix what it listed and send it again.</p></details>
+  <details><summary>How do I unlink?</summary>
+    <p>In Lekhin, tap the <b>Card prompt</b> icon at the top of the Library, then <b>Unlink ChatGPT</b>. Every linked chat app stops at once, and our server deletes what it kept for your iPad, including any card still waiting there. Cards you already have stay.</p></details>
+  <details><summary>Can I use another chat app?</summary>
+    <p>Yes, if it lets you add a custom connector (also called an MCP server). Claude does, for people aged 18 and over. Add <code>https://plugin.lekhinnotes.com/mcp</code> there, then link with the code from Lekhin.</p></details>
+  <details><summary>No iPad with you?</summary>
+    <p><a href="https://plugin.lekhinnotes.com/library">plugin.lekhinnotes.com/library</a> works as a Lekhin Library in a web browser. It shows its own code to link with, and the cards sent to it.</p></details>
+
+  <p class="foot"><a href="../support/">Lekhin Notes support</a> · <a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms</a></p>
+  <p class="tm">ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Lekhin Notes is not made or endorsed by OpenAI, Anthropic or Apple. Apple, Apple Pencil and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+</main>
+</body>
+</html>

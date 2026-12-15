@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lekhin Notes · Privacy Policy</title>
-<meta name="description" content="How Lekhin Notes handles your data: notes stay on your iPad; the app goes online only for the café, Card Sync, files that cards use, and videos you tap.">
+<meta name="description" content="How Lekhin Notes handles your data: notes stay on your iPad; the app goes online only for the café, Card Sync, files that cards use, videos you tap, and the Lekhin plugin if you link a chat app.">
 <link rel="canonical" href="https://lekhinnotes.com/privacy/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="../style.css">
@@ -13,18 +13,18 @@
 <main>
   <p class="kicker"><a href="../">Lekhin Notes</a></p>
   <h1>Privacy Policy</h1>
-  <p class="date">Last updated: 4 December 2026</p>
+  <p class="date">Last updated: 15 December 2026</p>
 
   <div class="box">
     <h2 class="first">The short version</h2>
     <ul>
       <li>Your notes stay on your iPad. We never see them.</li>
-      <li>The app goes online only for the <b>study café</b>, <b>Card Sync</b> with your own computer, cards that use files from the web, and videos you tap. The café server keeps your café name, avatar, buddies, chats, the cards you share and reports (the full list is in section 2).</li>
+      <li>The app goes online only for the <b>study café</b>, <b>Card Sync</b> with your own computer, cards that use files from the web, videos you tap, and the <b>Lekhin plugin</b> if you link a chat app such as ChatGPT. The café server keeps your café name, avatar, buddies, chats, the cards you share and reports (the full list is in section 2). The plugin server keeps a card only until your iPad picks it up (section 3).</li>
       <li>No ads. No tracking. We never sell or share your data for advertising.</li>
     </ul>
   </div>
 
-  <p><b>Who we are:</b> Lekhin Notes is made by an independent developer (the seller named on the App Store page). Contact: <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a>.</p>
+  <p><b>Who we are:</b> Lekhin Notes is made by Dhruvin Parmar, an independent developer. Contact: <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a>.</p>
 
   <h2>1. What stays on your iPad</h2>
   <p>Notebooks, handwriting, typed text, topic cards, PDFs, pictures, camera scans, voice notes, clips, your café to-do list, study progress and settings are stored only on your iPad. We never receive them. A backup goes only where you choose to save it (for example the Files app or iCloud Drive), under your own Apple account. If iCloud Backup is on, Apple's backup of your iPad includes your notes too.</p>
@@ -50,51 +50,68 @@
   <p>The café <b>never</b> keeps what you study, your notes, or your location.</p>
   <p><b>Voice and "Show my page" are live only.</b> Voice in a private café goes through LiveKit, a voice relay service, while you talk. To join voice, LiveKit gets your café account id and café name, and it may keep a record of each call (the room, who joined, and when). "Show my page" goes through the café server while you show it. Neither is recorded or saved. The café server only notes the time you join voice, and keeps only your latest day of these; all of them go when you delete your café account.</p>
 
-  <h2>3. Who else handles the data</h2>
+  <h2>3. The Lekhin plugin for chat apps</h2>
+  <p>This part starts with Lekhin 1.3. If you link a chat app such as ChatGPT to Lekhin (the Card prompt icon at the top of Lekhin's Library, then ChatGPT), that chat app can send Topic Cards to your Library through our plugin server (Supabase, hosted in Tokyo, Japan, reached through plugin.lekhinnotes.com). No account, email, phone number or password is needed. The plugin server keeps:</p>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr><td>A random Library id, and when your iPad last checked for cards</td><td>To know which Library a card is for</td></tr>
+    <tr><td>The 8-digit link code, the link keys, and your iPad's own key for collecting cards, all stored only in scrambled form (as hashes), with the time each one runs out</td><td>So only the chat apps you linked can send to your Library, and only your iPad can collect the cards</td></tr>
+    <tr><td>Each link to a chat app: when it was made, the name the chat app gives itself, and the address it asks us to send you back to after linking</td><td>To finish the linking, to show on your iPad which chat apps are linked and since when, and to name the app that sent each card. The name shown comes from that address (for example "ChatGPT" for chatgpt.com), never from the name the app gives itself</td></tr>
+    <tr><td>Each card sent to you: its title, its HTML, its size, which app sent it, and when it was sent and picked up</td><td>To deliver it to your iPad, and so you can ask the chat app whether it arrived</td></tr>
+    <tr><td>How many sign-ups, link pages, wrong codes and test cards there were, with the time and a scrambled form (a hash) of the internet address each came from and of its address block, never the address itself</td><td>To stop misuse, so that one person can't block linking for everyone</td></tr>
+  </table>
+  <p>The plugin <b>never</b> gets your notes, handwriting, other cards, café data, your name or your location. It can't read, change or delete anything in Lekhin. Your chat stays with the chat app, under its own privacy policy: it sends us only the cards you ask it to send.</p>
+  <p><b>How long:</b> a card's content is deleted as soon as your iPad picks it up. The rest of its record (title, size, times), and any card not picked up, go after 7 days; half-sent cards after 1 day; link codes after 1 minute; link keys when they run out; everything about your iPad's Library at once when you unlink (see Stop); the counts after 2 days. Your iPad's Library id goes after 30 days without use if no chat app is linked, and after 90 days without use in any case. Things that have run out stop working at once and are removed at the next clean-up, which runs every 6 hours. The Library page for web browsers (plugin.lekhinnotes.com/library) keeps its cards on our server until you tap Remove, 7 days at most, and the page's Library is deleted with everything in it after 30 days without use.</p>
+  <p><b>Stop:</b> in Lekhin, tap the <b>Card prompt</b> icon, then <b>Unlink ChatGPT</b>. That stops every linked chat app at once and deletes everything our server keeps for your iPad's Library: its id, link keys and codes, and any card still waiting there. Cards already in Lekhin stay on your iPad. If your iPad is offline at that moment, Lekhin forgets the link on the iPad straight away, and our server removes the rest after 90 days without use. You can also email us to have it deleted.</p>
+
+  <h2>4. Who else handles the data</h2>
   <ul>
-    <li><b>Supabase</b> stores the café data above and passes live café updates.</li>
+    <li><b>Supabase</b> stores the café data above and passes live café updates. It also runs the plugin server, which holds the cards on their way to your iPad.</li>
     <li><b>LiveKit</b> passes voice in private cafés, live only.</li>
-    <li><b>Google</b> (Gmail) carries the report emails to us (see section 8).</li>
+    <li><b>Google</b> (Gmail) carries the report emails to us (see section 9).</li>
+    <li><b>Cloudflare</b> serves plugin.lekhinnotes.com and passes requests to the plugin server. Like any website host, it sees your device's internet address while it connects. It passes the address on to the plugin server, which keeps only a scrambled form of it, for 2 days at most, to count requests (section 3).</li>
     <li><b>Google Fonts</b> sends the Pine &amp; Page café its two fonts (Inter and Shantell Sans) when you open that café. Google sees a normal download request from your device; no café data goes there, and Google's own privacy policy applies to it.</li>
   </ul>
-  <p>Supabase, LiveKit and Gmail handle the data only to run the café for us, and protect it at least as well as this policy says. Like any internet service, Supabase, LiveKit and Google Fonts see your device's internet address while you are connected. We use no analytics, advertising or tracking services.</p>
+  <p>Supabase, LiveKit, Cloudflare and Gmail handle the data only to run the café and the plugin for us, and protect it at least as well as this policy says. Like any internet service, Supabase, LiveKit, Cloudflare and Google Fonts see your device's internet address while you are connected. We use no analytics, advertising or tracking services.</p>
 
   <p><b>Purchases.</b> Lekhin Pro is bought through Apple's App Store. Apple handles the payment; we never see your name, card or payment details. Whether you have Lekhin Pro is checked with Apple on your iPad and stays on your iPad. It is not sent to our servers or linked to your café account.</p>
 
-  <h2>4. How long we keep it</h2>
+  <h2>5. How long we keep it</h2>
   <ul>
     <li>Café data stays until you delete your café account. Then it is removed straight away.</li>
-    <li>Reports are kept for up to 12 months after we have dealt with them, so we can act on repeat abuse. When an account is deleted, its id is taken off the report's own fields for who reported and who was reported. The chat lines saved with a report keep the café names, account ids and messages in them. Our safety log of reports, mutes and bans, and the report emails (section 8), keep their copy (café names, account ids and the last messages). All of these stay for the same 12 months, also after an account is deleted.</li>
+    <li>Plugin cards: until your iPad picks them up, 7 days at most (section 3).</li>
+    <li>Reports are kept for up to 12 months after we have dealt with them, so we can act on repeat abuse. When an account is deleted, its id is taken off the report's own fields for who reported and who was reported. The chat lines saved with a report keep the café names, account ids and messages in them. Our safety log of reports, mutes and bans, and the report emails (section 9), keep their copy (café names, account ids and the last messages). All of these stay for the same 12 months, also after an account is deleted.</li>
   </ul>
 
-  <h2>5. Delete your data</h2>
+  <h2>6. Delete your data</h2>
   <ul>
     <li><b>In the app:</b> Library › More › <b>About &amp; privacy</b> › <b>Delete my café account</b>. Or inside the café: tap yourself › Change my name › <b>Delete my café account</b>.</li>
+    <li><b>The plugin:</b> in Lekhin, tap the <b>Card prompt</b> icon, then <b>Unlink ChatGPT</b>. That stops every linked chat app and deletes everything the plugin server holds for your Library.</li>
     <li><b>By email:</b> write to <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a> and we delete it within 30 days.</li>
     <li>Your notes on the iPad are yours: delete them in the app, or delete the app.</li>
     <li>Deleting the app does not delete your café account. Use <b>Delete my café account</b> first.</li>
     <li>Cards, notes and messages you sent stay on the other student's iPad after you delete your account.</li>
   </ul>
 
-  <h2>6. Children</h2>
-  <p>The café is for students aged 13 and older. Lekhin Notes is not made for children under 13, and we do not knowingly keep data from them. If you think a child under 13 uses the café, email us and we will delete the account.</p>
+  <h2>7. Children</h2>
+  <p>The café is for students aged 13 and older. Lekhin Notes is not made for children under 13, and we do not knowingly keep data from them. If you think a child under 13 uses the café, email us and we will delete the account. The plugin is for the same ages, and you must also be old enough to use your chat app under its own rules.</p>
 
-  <h2>7. Safety in the café</h2>
+  <h2>8. Safety in the café</h2>
   <p>Students agree to the café rules before they join. Every profile and chat has <b>Report</b> and <b>Block</b>. We read reports within 24 hours and remove people who break the rules.</p>
 
-  <h2>8. Your rights, and how your data is kept safe</h2>
+  <h2>9. Your rights, and how your data is kept safe</h2>
   <ul>
-    <li><b>Your rights:</b> you can ask us to show you the café data we keep about you, to correct it, or to delete it. Email <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a> and we answer within 30 days. If you are not happy with our answer, you can complain to the data protection authority where you live. In India that is the Data Protection Board of India (Digital Personal Data Protection Act, 2023). In the EU or the UK it is your national data protection authority (GDPR).</li>
-    <li><b>How it is protected:</b> everything the app sends to the café server and to LiveKit is encrypted on the way. The server's rules let each student read only what is meant for them: only you and your buddy can read your buddy chat, only the members of a private café can read its chat and cards, and nobody else can read your reports or blocks.</li>
-    <li><b>Where it is kept:</b> on Supabase's servers in Mumbai, India. Voice goes through LiveKit, whose servers may be outside India.</li>
+    <li><b>Your rights:</b> you can ask us to show you the café or plugin data we keep about you, to correct it, or to delete it. Email <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a> and we answer within 30 days. If you are not happy with our answer, you can complain to the data protection authority where you live. In India that is the Data Protection Board of India (Digital Personal Data Protection Act, 2023). In the EU or the UK it is your national data protection authority (GDPR).</li>
+    <li><b>How it is protected:</b> everything the app sends to the café server, to the plugin server and to LiveKit is encrypted on the way. The server's rules let each student read only what is meant for them: only you and your buddy can read your buddy chat, only the members of a private café can read its chat and cards, and nobody else can read your reports or blocks.</li>
+    <li><b>Where it is kept:</b> café data is on Supabase's servers in Mumbai, India, and plugin data on Supabase's servers in Tokyo, Japan. Voice goes through LiveKit, whose servers may be outside India.</li>
     <li><b>Google:</b> when someone is reported, blocked, muted or banned, the café server emails us the details (café names and account ids, and for a report the last messages of that chat) through a small Google Apps Script in our own Google account. So Google's Gmail handles those emails.</li>
   </ul>
 
-  <h2>9. Changes</h2>
+  <h2>10. Changes</h2>
   <p>If this policy changes, we update this page and the date at the top.</p>
 
-  <p class="foot"><a href="../support/">Lekhin Notes support</a></p>
-  <p class="tm">Apple, AirDrop, Apple Pencil, iCloud, iCloud Drive, iPad, iPadOS, Mac and Safari are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Lekhin Notes is not made or endorsed by Apple.</p>
+  <p class="foot"><a href="../support/">Lekhin Notes support</a> · <a href="../terms/">Terms</a></p>
+  <p class="tm">Apple, AirDrop, Apple Pencil, iCloud, iCloud Drive, iPad, iPadOS, Mac and Safari are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. ChatGPT is a trademark of OpenAI. Lekhin Notes is not made or endorsed by Apple or OpenAI.</p>
 </main>
 </body>
 </html>
