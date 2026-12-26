@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lekhin Notes: iPad notebook for Apple Pencil, with a study café</title>
+<title>Lekhin Notes: study cards you write on, for iPad</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Lekhin Notes is an iPad notebook for Apple Pencil, with a toy study café and five study sounds. Free to download on the App Store.">
+<meta name="description" content="Topic Cards (HTML cards) you tap, test yourself with and write on, in an iPad notebook for Apple Pencil. With a study café. Free to download on the App Store.">
 <link rel="canonical" href="https://lekhinnotes.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lekhin Notes">
-<meta property="og:title" content="Lekhin Notes: iPad notebook for Apple Pencil, with a study café">
-<meta property="og:description" content="An iPad notebook for Apple Pencil, with a toy study café and five study sounds. Free to download on the App Store.">
+<meta property="og:title" content="Lekhin Notes: study cards you write on, for iPad">
+<meta property="og:description" content="Topic Cards you tap, test yourself with and write on, in an iPad notebook for Apple Pencil. With a study café. Free to download on the App Store.">
 <meta property="og:url" content="https://lekhinnotes.com/">
 <meta property="og:image" content="https://lekhinnotes.com/assets/og-lekhin.jpg">
 <meta property="og:image:width" content="1200">
@@ -138,6 +138,39 @@ html.lenis, html.lenis body { height: auto; }
 .hero-copy h1 span { display: block; }
 .hero-copy p { margin-top: 36px; max-width: 40ch; font-size: var(--s-body); }
 .hero-copy .btn { margin-top: 30px; }
+.hero-acts { display: flex; flex-wrap: wrap; gap: 0 12px; margin-bottom: 20px; }
+.hero-copy .btn.hero-cafe { background: #FFFFFF; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.hero-copy .btn.hero-cafe:hover { background: var(--ink); color: #FFFFFF; }
+@media (min-width: 521px) and (max-aspect-ratio: 1/1) { .hero-acts { justify-content: center; } }
+@media (max-width: 520px) { .hero-acts { width: 100%; margin-bottom: 0; } .hero-acts .btn + .btn { margin-top: 12px; } }
+/* 1.3: Topic Cards first (three of the App Store pictures), then what is new */
+.cards { padding-top: var(--gap-section); }
+.cards-head { grid-column: 1 / 13; display: grid; justify-items: center; text-align: center; }
+.cards-head h2 { font-size: var(--s-head); max-width: 14ch; }
+.cards-head p { margin-top: var(--h-gap); max-width: 46ch; font-size: var(--s-lead); line-height: 1.35; text-wrap: balance; }
+.card-row { grid-column: 1 / 13; margin-top: var(--head-after); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) var(--col-gap); }
+.card-row img { width: 100%; height: auto; aspect-ratio: 3 / 4; border-radius: var(--r); background: var(--paper-2); }
+.card-row h3 { margin-top: 20px; font-size: clamp(1.375rem, 1rem + .9vw, 1.75rem); line-height: 1.1; }
+.card-row p { margin-top: 10px; max-width: 38ch; color: var(--ink-soft); line-height: 1.45; }
+.cards-acts { grid-column: 1 / 13; justify-self: center; margin-top: clamp(32px, 3.5vw, 52px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; }
+.cards-note { grid-column: 1 / 13; justify-self: center; margin-top: 22px; max-width: 74ch; text-align: center; text-wrap: balance; color: var(--ink-soft); font-size: var(--s-small); }
+.new { margin-top: var(--gap-section); background: var(--yellow); padding-block: var(--gap-band); }
+.new-head { grid-column: 1 / 13; }
+.new-head h2 { font-size: var(--s-head); }
+.new-list { grid-column: 1 / 13; margin-top: var(--head-after); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 3.6vw, 52px) var(--col-gap); }
+.new-list h3 { font-size: clamp(1.375rem, 1rem + .9vw, 1.75rem); line-height: 1.1; }
+.new-list p { margin-top: 12px; max-width: 38ch; line-height: 1.45; }
+.new-list .link { white-space: nowrap; }
+.new-list .pro { display: inline-block; margin-left: 8px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: .8125rem; font-weight: 600; letter-spacing: 0; line-height: 1.2; vertical-align: middle; white-space: nowrap; }
+@media (max-width: 960px) { .new-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {   /* phones: one row to swipe, so the page stays short */
+  .card-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(76vw, 340px); gap: 14px; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .card-row::-webkit-scrollbar { display: none; }
+  .card-row > article { scroll-snap-align: start; }
+  .card-row h3 { font-size: 1.25rem; margin-top: 16px; }
+}
+@media (max-width: 520px) { .new-list { grid-template-columns: minmax(0, 1fr); gap: 28px; } .cards { padding-top: 72px; } }
+.prompt textarea { display: block; width: 100%; height: 230px; resize: vertical; padding: 14px 16px; border: 1px solid rgba(27, 34, 51, .18); border-radius: 12px; background: var(--paper); color: var(--ink-soft); font: 400 14px/1.55 ui-monospace, Menlo, Consolas, monospace; }
 /* his ask 4 Nov: "bigger and better fonts, with highlighted": the launch line at the lead size, bold, with an ink band
    (a yellow highlight would vanish on the yellow sheet). Square-ish corners so it never reads as a button */
 .hero-fact { padding: 26px 0 30px; font-size: clamp(1.375rem, 1rem + 1.3vw, 2rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.4; color: var(--ink); max-width: 30ch; }
@@ -942,7 +975,6 @@ svg.c2-loop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-e
 .prompt { margin-top: 32px; background: #FFFFFF; border-radius: var(--r); padding: 22px 24px 24px; max-width: 580px; }
 .prompt-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .prompt p { font-size: var(--s-small); line-height: 1.6; color: var(--ink-soft); }
-#promptText { white-space: pre-line; text-wrap: wrap; }   /* the prompt keeps its lines, on the page and when copied */
 .btn.btn-sm { min-height: 44px; padding: 0 18px; font-size: var(--s-small); }
 .make-more { grid-column: 1 / 13; grid-row: 3; margin-top: 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); align-items: stretch; }
 .make-card { background: #FFFFFF; border-radius: var(--r); padding: clamp(22px, 2.4vw, 32px); display: grid; gap: 14px; align-content: start; }
@@ -1345,7 +1377,7 @@ html.cafe-open { overflow: hidden; }
   <div class="hero-left">
     <div class="hero-sheet">
       <nav class="hero-nav" aria-label="Sections">
-        <div class="side"><a href="#cafe">Café</a><a href="#write">Writing</a><a href="#pricing">Pricing</a></div>
+        <div class="side"><a href="#cards">Topic Cards</a><a href="#cafe">Café</a><a href="#pricing">Pricing</a></div>
         <a class="wordmark" href="#top" aria-label="Lekhin Notes, back to top">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25 L21 4 L27 8 L13 29 L6 30 Z" fill="#1B2233"/><path d="M7 25 L13 29 L6 30 Z" fill="#C73A22"/><path d="M21 4 L27 8 L25.4 10.4 L19.4 6.4 Z" fill="#2343A0"/></svg>
           Lekhin Notes
@@ -1355,8 +1387,8 @@ html.cafe-open { overflow: hidden; }
       <div class="hero-card">
       <div class="hero-copy">
         <h1 class="lekh-h"><span data-line>Lekhin, from <span class="dev" lang="sa">लेख</span>:</span> <span data-line>to write.</span></h1>
-        <p data-hero>Write by hand on your iPad, study in a little café with friends beside you, and with Lekhin Pro, bring in your own HTML study cards to tap, test and write on.</p>
-        <a class="btn" href="#cafes" data-hero>Step inside a café</a>
+        <p data-hero>Topic Cards (HTML cards) are study pages you tap, test yourself with and write on with Apple Pencil, beside your notebooks and PDFs. With Lekhin Pro, bring in your own. A live study café is one tap away.</p>
+        <div class="hero-acts"><a class="btn" href="#cards" data-hero>See the Topic Cards</a><a class="btn hero-cafe" href="#cafes" data-hero>Step inside a café</a></div>
         <a class="btn btn-feats" href="#feats" data-hero>See what it can do</a>
       </div>
       <p class="hero-fact" data-hero><mark>Free to download on the <span class="nw">App Store</span></mark>, for iPad with Apple Pencil.</p>
@@ -1376,6 +1408,38 @@ html.cafe-open { overflow: hidden; }
 
 <main>
   <div class="quips" aria-hidden="true"><div class="quip-row" id="quipRow"><span>Pens up, phones down.</span><i></i><span>Rain on demand.</span><i></i><span>Tea's hot. Timer's on.</span><i></i><span>Write it. Pin it. Find it.</span><i></i><span>Pens up, phones down.</span><i></i><span>Rain on demand.</span><i></i><span>Tea's hot. Timer's on.</span><i></i><span>Write it. Pin it. Find it.</span><i></i><span>Pens up, phones down.</span><i></i><span>Rain on demand.</span><i></i><span>Tea's hot. Timer's on.</span><i></i><span>Write it. Pin it. Find it.</span><i></i></div></div>
+
+  <!-- ============ TOPIC CARDS (1.3: the owner, 26 Dec 2026, "prioritize the Html card first than the cafe") ============ -->
+  <section class="cards" id="cards" aria-labelledby="cards-h">
+    <div class="wrap">
+      <div class="cards-head" data-group>
+        <h2 id="cards-h" data-rise>Meet the Topic Card.</h2>
+        <p data-rise>A Topic Card is a study page that can flip, hide its answers and quiz you. You write right on it, and your writing moves with it.</p>
+      </div>
+      <div class="card-row" data-group tabindex="0" role="group" aria-label="Three things Topic Cards do">
+        <article data-rise><img src="assets/card-write.jpg" alt="A Topic Card on the human brain, open in Lekhin on an iPad, with a highlight and a handwritten word on it" width="960" height="1280"><h3>Tap it. Write on it.</h3><p>Pen, highlighter and tape work on every card you add. What you write under one tab or step stays with that tab.</p></article>
+        <article data-rise><img src="assets/card-quiz.jpg" alt="A quiz on a Topic Card about the solar system: Mercury is marked wrong, Venus right, with a handwritten note beside it" width="960" height="1280"><h3>Test yourself</h3><p>Flip cards, hidden answers and quizzes, on the same page as the explanation.</p></article>
+        <article data-rise><img src="assets/card-chatgpt.jpg" alt="Received cards in the Lekhin Library: The Water Cycle, The Cell and The Heart, each with Open and Delete" width="960" height="1280"><h3>Ask for a card</h3><p>The Lekhin Notes plugin in ChatGPT sends the card to your iPad. Or copy our prompt and bring the file in yourself.</p></article>
+      </div>
+      <div class="cards-acts" data-group><a class="btn" href="#make" data-rise>Make a card</a><a class="link" href="ai/" data-rise>Topic Cards from ChatGPT</a></div>
+      <p class="cards-note">Lekhin comes with lessons and three example cards to try. Adding your own cards, and saving a card you receive so you can write on it, needs Lekhin Pro.</p>
+    </div>
+  </section>
+
+  <!-- ============ NEW IN 1.3 ============ -->
+  <section class="new" id="new" aria-labelledby="new-h">
+    <div class="wrap">
+      <div class="new-head" data-group><h2 id="new-h" data-rise>New in Lekhin 1.3</h2></div>
+      <div class="new-list" data-group>
+        <div data-rise><h3>iCloud sync <span class="pro">Lekhin Pro</span></h3><p>Your notebooks, PDFs, Topic Cards and the writing on them, on all your iPads. They go to your own iCloud, where we can't see them. Off until you turn it on. Needs iPadOS 17 or newer.</p></div>
+        <div data-rise><h3>Cards from ChatGPT</h3><p>Link the Lekhin Notes plugin once with a code, ask for a card, and it waits in your Library. Saving it to your notes needs Lekhin Pro. <a class="link" href="ai/">How it works</a></p></div>
+        <div data-rise><h3>Recently deleted</h3><p>A notebook, card or whole folder you delete stays there for 30 days. Changed your mind? Put it back, with everything in it.</p></div>
+        <div data-rise><h3>A new card prompt</h3><p>Copy it, tell ChatGPT your topic and answer 5 quick questions. You get a Topic Card with pictures and a quiz.</p></div>
+        <div data-rise><h3>Pages as wide as your screen</h3><p>Notebook pages open full width, and the pen writes only on the page, never beside it.</p></div>
+        <div data-rise><h3>Some Cool Examples</h3><p>A new folder with three Topic Cards to try and write on: a nerve, speed and a camera.</p></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ FILM ============ -->
   <section class="film" id="film" aria-labelledby="film-h">
@@ -2468,12 +2532,12 @@ html.cafe-open { overflow: hidden; }
   <section class="make" id="make" aria-labelledby="make-h">
     <div class="wrap">
       <div class="make-head" data-group>
-        <h2 id="make-h" data-rise>Lecture in. Card out.</h2>
-        <p class="make-noai" data-rise><b>No AI inside Lekhin.</b> Make your cards with the AI chat you already use, then bring them in.</p>
-        <p class="make-lede" data-rise>A card is a study page saved as one HTML file (a web page file whose name ends in .html). Lekhin opens it, and you write on it with Apple Pencil. You don't write any code: another AI app makes the file.</p>
+        <h2 id="make-h" data-rise>Topic in. Card out.</h2>
+        <p class="make-noai" data-rise><b>No AI inside Lekhin.</b> Make your cards in ChatGPT, then bring them in.</p>
+        <p class="make-lede" data-rise>A card is a study page saved as one HTML file (a web page file whose name ends in .html). You don't write any code: our prompt makes the file. Rather not copy anything? <a class="link" href="ai/">Use the plugin in ChatGPT</a>.</p>
         <ul class="make-need" data-rise aria-label="What you need">
-          <li><b>Your PDF</b>a lecture, slides, book chapter or notes</li>
-          <li><b>Another AI app</b>ChatGPT, Claude, Gemini or similar</li>
+          <li><b>Your topic</b>one line is enough, or add your lecture or notes</li>
+          <li><b>ChatGPT</b>your own account, in a web browser</li>
           <li><b>Lekhin Pro</b>on your iPad</li>
         </ul>
       </div>
@@ -2487,13 +2551,13 @@ html.cafe-open { overflow: hidden; }
             <div class="mf-chat">
               <div class="mf-chat-top"><span>Other AI app, not Lekhin</span><span>New chat</span></div>
               <div class="mf-pdf" id="mfPdf"><span class="mf-pdf-ic">PDF</span><span><b>Lecture 4.pdf</b><small>Photosynthesis, 18 pages</small></span></div>
-              <div class="mf-input"><span class="mf-type" id="mfType">Turn this lecture into one study card, as a single HTML file I can download&hellip;</span><span class="mf-send">Send</span></div>
+              <div class="mf-input"><span class="mf-type" id="mfType">My topic: photosynthesis. Use my lecture&hellip;</span><span class="mf-send">Send</span></div>
             </div>
           </div>
           <div class="mf-s" aria-hidden="true">
             <div class="mf-chat">
               <div class="mf-chat-top"><span>Other AI app, not Lekhin</span><span>Lecture 4.pdf</span></div>
-              <div class="mf-msg me" id="mfMe">Turn this lecture into one study card, as a single HTML file I can download&hellip;</div>
+              <div class="mf-msg me" id="mfMe">My topic: photosynthesis. Use my lecture&hellip;</div>
               <div class="mf-msg ai" id="mfAi">Here is your study card, in one file.<span class="mf-file"><b>photosynthesis-card.html</b><span class="mf-dl" id="mfDl">Download</span></span></div>
               <div class="mf-saved" id="mfSaved">Saved to Files</div>
             </div>
@@ -2524,8 +2588,8 @@ html.cafe-open { overflow: hidden; }
       </figure></div>
       <div class="make-short" data-group>
         <ol class="make-short-steps">
-          <li data-rise><span><b>Make the card.</b> Give your PDF or lecture and the prompt to another AI chat app, then download the .html file it makes.</span></li>
-          <li data-rise><span><b>Put it in Lekhin.</b> In the Library, tap <b>+</b> at the top right, then <b>HTML card</b>, and pick the file.</span></li>
+          <li data-rise><span><b>Make the card.</b> Paste our prompt on chatgpt.com, add your topic and answer its 5 quick questions. Then download the card.</span></li>
+          <li data-rise><span><b>Put it in Lekhin.</b> In the Library, tap <b>+ New</b> at the top right, then <b>HTML card</b>, and pick the file.</span></li>
           <li data-rise><span><b>Write on it.</b> Write over the card with Apple Pencil.</span></li>
         </ol>
         <div class="make-short-acts" data-rise><button type="button" class="btn btn-sm" data-copy-prompt>Copy the prompt</button><button type="button" class="link make-fold" aria-expanded="false" aria-controls="makeBody makeMore">Show the full guide</button></div>
@@ -2533,41 +2597,216 @@ html.cafe-open { overflow: hidden; }
       <div class="make-body" id="makeBody" data-group>
         <h3 class="make-part" data-rise><span>1</span>Make the card</h3>
         <ol class="make-steps">
-          <li data-rise><span>Open another AI chat app you use (not Lekhin), on your computer or on your iPad.</span></li>
-          <li data-rise><span>Attach your PDF (a lecture, slides, book chapter or notes), or paste your notes into the chat.</span></li>
-          <li data-rise><span>Copy the prompt below and send it with your file.</span></li>
-          <li data-rise><span>You get back one file whose name ends in <b>.html</b>. Download it. On an iPad, Safari puts it in Files, in the Downloads folder. If the card opens instead, tap Share, then Save to Files.</span></li>
+          <li data-rise><span><b>Copy the prompt</b> below. In Lekhin it is in the Library too: tap the page icon at the top, then <b>Card prompt</b>.</span></li>
+          <li data-rise><span><b>Paste it on chatgpt.com</b> in your browser. It turns into a small file. Type your topic next to it, and send.</span></li>
+          <li data-rise><span><b>Answer its 5 quick questions.</b> Then copy the last line it gives you and send it back, each time, until your card is ready.</span></li>
+          <li data-rise><span><b>Download the card</b> it gives you. On an iPad, Safari puts it in Files, in the Downloads folder.</span></li>
         </ol>
-        <p class="make-tip" data-rise><b>Using Gemini?</b> Tap <b>Task</b> below the text box before you send, so Gemini can make the file.</p>
-        <p class="make-tip" data-rise><b>Only code on the screen?</b> Ask: &ldquo;Give me this as a file I can download.&rdquo; On a computer you can also paste the code into Notepad and save it as &ldquo;card.html&rdquo;, with the quote marks. On an iPad, ask again or use a computer.</p>
-        <p class="make-tip" data-rise><b>Want changes?</b> Ask in the same chat, for example &ldquo;Make the tables bigger&rdquo;, then download the new file. It comes in as a new card, and your writing stays on the old one, so get the card right before you write on it.</p>
+        <p class="make-tip" data-rise><b>Check your card before you study from it.</b> ChatGPT can get things wrong, most often in the pictures. Tell it what is wrong and ask for a new file.</p>
+        <p class="make-tip" data-rise><b>It says the text did not arrive as a small file?</b> Paste the prompt again on chatgpt.com in the browser (on an iPad: Safari).</p>
+        <p class="make-tip" data-rise><b>Want changes?</b> Ask in the same chat, then download the new file. It comes in as a new card, and your writing stays on the old one, so get the card right before you write on it.</p>
         <div class="prompt" data-rise>
           <div class="prompt-top"><b>The prompt</b><button type="button" class="btn btn-sm" id="copyPrompt">Copy the prompt</button></div>
-          <p id="promptText">Turn the file I sent (a PDF, lecture, slides, book chapter or notes) into one study card: a single HTML file I can download. Make it with your file or code tool and send me the file itself. If you cannot make files, say so, then give me the whole page in one code block, from &lt;!doctype html&gt; to &lt;/html&gt;. Name the file after the topic, for example renal-physiology.html.
+          <textarea id="promptText" readonly spellcheck="false" aria-label="The prompt">
+You make a study card, one HTML file, on MY TOPIC (last line).
 
-What goes in it:
-- Use only what is in my file, in the same order. Do not add facts or change any number. If a word or number is hard to read or looks wrong, copy it as written and put "Check this" next to it.
-- Cover the whole file, to the last page, and do not shorten the later parts. If it is too long for one reply, stop at the end of a section, finish the file properly, and tell me to say "next" for the next part. Make each part a complete card of its own.
-- Keep the file's language, and keep medical terms and abbreviations exactly as written. Use short, simple sentences and short points, not long paragraphs.
-- Put the key facts in bold. Use tables for comparisons and simple drawn diagrams for processes, made only from what my file says.
-- End each section with one or two questions, with the answer hidden until it is tapped. Use &lt;details&gt; and &lt;summary&gt; for this.
-- After each section, leave an empty box where I can write by hand: an empty &lt;figure&gt; with a thin border, full width and about 150 px tall.
+STEP 1
+First line: only the name of the language MY TOPIC is written in ("English", "español"; not one from memory). ALL I read is in it: questions, card, words under pictures.
+Then these 5 questions, TRANSLATED into it with all their choices (only an English topic gets them word for word), AND line 6, then wait (* = if I skip):
+1. How long? a. Quick  b. Normal *  c. Detailed
+2. Who is it for? a. School *  b. College  c. Exam revision
+3. Which look? a. Bold poster *  b. Handwritten  c. Calm and light
+4. What to include? a. Quiz  b. Flip cards  c. Pages from my source  d. Memory tricks  e. All of them *
+5. Should the pictures move? a. No *  b. Yes: great animations (can use a heavy amount of tokens)
+Line 6 (I am lost without it) = the ONE that fits MY TOPIC, in full, the part in quotes stays English:
+- You can SEE it (thing, place, event, process), or a language (grammar, words):
+Copy this with your letters: "1b 2a 3a 4e 5a, paint only the 4 scenes, check them, end with the line I copy next"
+- Exact (maths, graphs, money, lists):
+Copy this with your letters: "1b 2a 3a 4e 5a, no painting, do STEP 3: load, draw, LOOK, save()"
 
-How to build it:
-- Start the file with &lt;!doctype html&gt; on the very first line, then &lt;html&gt;, a &lt;head&gt; with &lt;meta charset="utf-8"&gt;, and a &lt;body&gt;. Save it as UTF-8.
-- Put everything inside this one file: the styles in a &lt;style&gt; tag and diagrams as inline SVG.
-- Pictures from my file: add them only if you can copy them out with code. Shrink each one to at most 900 px wide and put it in an &lt;img&gt; tag as a data: URI. Never type picture data yourself and never redraw a picture from memory. If you cannot copy a picture, put a box in its place that says "Picture, page 12:" and what it shows. Never leave a broken picture.
-- Plain HTML and CSS only: no scripts, no links to other files or websites, no fonts or pictures from the web. Use fonts an iPad already has.
-- Put the topic in &lt;title&gt; (short, real characters, no &amp;-codes) and in one &lt;h1&gt;. Start each section with an &lt;h2&gt;. Use real tags: &lt;p&gt;, &lt;ul&gt;, &lt;table&gt;, &lt;figure&gt;.
-- The page is always shown 900 px wide, as one tall page that only scrolls down. Make everything fit that width: use box-sizing: border-box, and give img and svg max-width: 100%. Use text about 18 px and nothing under 16 px. Do not use position: fixed or sticky, vh units, sideways scrolling, or boxes that scroll inside the page. Let words wrap inside table cells.
-- Set every colour as a CSS variable, including the page background on &lt;body&gt; and the colours inside SVG diagrams (there use var(--...) or currentColor, never a fixed colour). Put light colours in :root, and dark colours in both :root[data-theme="dark"] and @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ... } }. Put each picture on a white box so it still shows in dark mode.
-- Keep the file under 5 MB.</p>
+STEP 2, if you can SEE it, or a language: ONLY 4 scenes, never a poster, no words
+First WRITE the plan, one line per scene, all different: 1 = the whole thing or place, 2 to 4 = its steps or moments, in order. Grammar: its line = the rule, then a sentence from daily life that SHOWS it ("finished past: Yesterday she missed the bus."); 4 sure cases, no exceptions. Words (food, animals): 2 or 3 of them big per scene. Show what goes in, out, falls off (then it stays gone). Under, inside, behind, in front must look so: underground = below the land around it. True sizes: a hen is far bigger than her egg. An inside = the same cut view each time. Each kind of dot: own colour in all 4, exactly where it is made, used or on its way; what turns into something else takes a new colour there. Touching parts differ in colour. Per scene: its 2 or 3 words, each a BIG plain part, how many, which side of the PICTURE.
+Past or other lands: clothes, buildings, tools of that year and place; not sure = none. No flags, map, blood, real person.
+Image maker gets:
+"One 3:2 picture: 2 by 2 equal scenes, white line between, no frames, margin round each thing, true sizes. Usual school book view, flat: dark outlines, only these parts, each one colour, pale background. Dots only for tiny moving things (water, gas), each kind strong red, blue, yellow or purple. No shine or shadow. A part keeps shape, colour, place and count, unless that is the lesson. Top left: ..., no dots. Top right: ... (all 4, with the sides; each dot: what it is THERE, colour, exact place). No arrows, words, numbers, molecules, graphs."
+1c: 2 grids. 5b: after my yes one more: 4 moments of ONE event, one spot.
+Paint ONCE, never a second time in this answer. Then CHECK. Per scene write what you SEE: parts, how many, colour, in front of what, behind what, each dot: what it is there and WHERE: does it happen in that place? WRONG = only: untrue, wrong size, side, place or time, missing, twice, an arrow, dots of a thing not there, two kinds in one colour. A few more or fewer small things: OK. The LAST line of this answer, painting right or wrong, first or second, is ALWAYS one of these in full (without it I am stuck):
+Copy this: "now do STEP 3: load, LOOK, each pic() with its words, save()"
+Grammar: Copy this: "now do STEP 3: load, LOOK, each pic() with its sentence from the plan word for word, save()"
+or ONCE, if a scene is WRONG:
+Copy this: "Keep the painting as it is, only change: ... Add no words. Check it, then ALWAYS the STEP 3 line." (what, in EVERY scene with it)
+
+STEP 3
+Run this line: it loads the code below from this text, a file in /mnt/data.
+import glob;exec([t for f in glob.glob('/mnt/data/*.t*')if'\n#73\n'in(t:=open(f,errors='ignore').read())][0].split('\n#73\n')[1].split('\n#2\n')[0])
+IndexError? Make NOTHING of your own. Only tell me in my language: the text did not arrive as a small file, paste it again on chatgpt.com in the browser (iPad: Safari).
+#73
+import unicodedata,io,re,base64,numpy as np,scipy.ndimage as U
+from threading import Thread
+from PIL import Image as I,ImageDraw as J
+ar=np.array;Z=enumerate;G=re.sub;H=re.findall;N={};K=0;dec='.'
+def shot(h):
+ def f():
+  import playwright.sync_api as s
+  with s.sync_playwright()as p:g=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']).new_page(viewport=dict(width=900,height=9));g.set_content(h);g.screenshot(path='/tmp/a.png',full_page=True)
+ t=Thread(target=f);t.start();t.join();return I.open('/tmp/a.png')
+def load(*F):
+ global S;S=[]
+ for f in F:
+  m=I.open(f).convert('RGB').resize((1800,1200));a=ar(m).min(2)&lt;240;C=[]
+  for b in a.mean(0),a.mean(1):n=len(b);p,q,r=[[i for i in sorted([0,n//2,n,*np.where(b&lt;.1)[0]])if e&lt;i/n&lt;e+.08]for e in(-.05,.46,.97)];C+=[[(p[-1],q[0]),(q[-1],r[0])]]
+  S+=[m.crop((x+11,y+9,X-11,Y-9)).resize((900,600))for y,Y in C[1]for x,X in C[0]]
+ for i,s in Z(S):m=s.copy();J.Draw(m).text((20,9),f'scene {i+1}','red',font_size=50);display(m)
+def pic(i,w=''):
+ if i&gt;9:return N[i]
+ b=io.BytesIO();s=ar(S[i-1]);g=48*(i&lt;2);z=600+g;I.fromarray(np.r_[np.repeat(U.median_filter(s[:1],(1,99,1)),g,0),s]).save(b,'JPEG');w=H('[^,،、，]+',w)if not re.search(r'[.!?…。！？؟।]\W*$',w)else w
+ return f'&lt;svg viewBox="0 {-g} 900 {z}"&gt;&lt;image id=s{i} y={-g} width=900 height={z} href="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"/&gt;&lt;/svg&gt;'+(f'&lt;p class="k s"&gt;{w}&lt;/p&gt;'if w==str(w)else f'&lt;div class=n&gt;{"".join(f"&lt;span&gt;{x.strip()}&lt;/span&gt;"for x in w)}&lt;/div&gt;'*bool(w))
+C=lambda i,l=78:f'hsl({(211,48,93,326,25,285,0)[i%7]} 80% {l}%)'
+V=lambda u,v:(u if'#'in u else u+'#'if u and dec=='.'and u in'$£€¥₹'else'# '+u).strip().replace('#',f'{round(v,3):,.9g}'.replace(',',' ').replace('.',dec))
+T=lambda x,y,n,w=850,a='middle':f'&lt;text x={x:.0f} y={y+9:.0f} style="font-size:{min(29,w/len(f"{n} ")/.52):.0f}px;text-anchor:{a}"&gt;{n}&lt;/text&gt;'
+B=lambda x,y,w,h,c='#fff':f'&lt;rect x={x:.1f} y={y:.1f} width={w:.1f} height={h:.1f} fill="{c}"/&gt;'
+L=lambda c,*p,e='':f'&lt;polyline points="{" ".join(f"{x:.1f},{y:.1f}"for x,y in p)}" style="fill:none;stroke:{c};stroke-width:5;{e}"/&gt;'
+O=lambda x,y,r,c,e='':f'&lt;circle cx={x:.1f} cy={y:.1f} r={r:.1f} fill="{c}"{e}/&gt;'
+E='var(--d)';M='stroke-dasharray:12'
+key=lambda y,R:''.join(B(50,y+42*i,44,22,C(c,55))+T(110,y+11+42*i,n,760,'start')for i,(c,n)in Z(R))
+def see(h,b):
+ h=f'&lt;svg viewBox="0 0 900 {b:.0f}"&gt;{h}&lt;/svg&gt;';i=max([10,*N])+1;N[i]=h;t=f'drawing {i}'
+ try:display(shot(f'&lt;style&gt;{STYLE}&lt;/style&gt;&lt;main style=--h:20;--h2:50&gt;{h}&lt;h2&gt;{t}'))
+ except:print(t)
+def cols(u,*R):
+ v=[b for a,b in R];p=max(0,*v);q=min(0,*v);w=800/len(R);F=lambda v:70+370*(p-v)/(p-q);r=[n.split()for n,_ in R];m=max(len(k)for n in r for k in n);b=490+25*(q&lt;0);h=L(E,(40,F(0)),(860,F(0)))
+ for i,v in Z(v):x=50+w*(i+.5);h+=B(x-w*.38,F(max(v,0)),w*.76,abs(F(v)-F(0)),C(0))+T(x,F(v)+26-52*(v&gt;=0),V(u,v),w)+''.join(T(x,b+32*j,k,w*len(k)/m)for j,k in Z(r[i]))
+ see(h,b+32*max(map(len,r)))
+def bar(u,*R):
+ m=max(sum(v for n,v in r)for r in R);y=20;h='';c={}
+ for r in R:
+  x=50;k=[]
+  for n,v in r:
+   w=800*v/m;t=n+': '[1-n[-1:].isdigit():]+V(u,v);i=c.setdefault(n,len(c));h+=B(x,y,w,70,C(i));x+=w
+   if w&gt;10*len(t)+16:h+=T(x-w/2,y+35,t,w-16)
+   else:k+=[(i,t)]
+  h+=key(y+88,k);y+=96+42*len(k)
+ see(h,y)
+def frac(*R):
+ m=max(-(-f//p)for n,p,f,x in R)or 1;w=820/m-20;h='';y=30
+ for n,p,f,x in R:
+  h+=T(450,y,n)
+  for i in range(p*max(1,-(-f//p))):
+   d=w/p;a=50+(w+20)*(i//p)+d*(i%p);h+=B(a,y+26,d,66,C(0)if i&lt;f-x else'#fff')
+   if f-x&lt;=i&lt;f:h+=L('red',(a+8,y+34),(a+d-8,y+84))+L('red',(a+8,y+84),(a+d-8,y+34))
+  y+=130
+ see(h,y-20)
+def dots(k,n,*v):
+ v=sorted(v);l=len(v);d=740/(v[-1]-v[0]or 1);F=lambda x:80+d*(x-v[0]);c={x:v.count(x)for x in v};t=max(c.values());s=min([46]+[max(18,d*(b-a))for a,b in zip(c,[*c][1:])]);y=30+s*t;g=[l-1&gt;&gt;1,l//2];z=dict(mean=[sum(v)/l],median=[(v[g[0]]+v[g[1]])/2],mode=[x for x in c if c[x]==t&gt;min(c.values())or t==l])[k];h=L(E,(40,y),(860,y));e=0
+ for i,x in Z(v):h+=O(F(x),y-s*(i-v.index(x)+.5),s*.42,C(4*(k=='mode'and x in z)),' style="stroke:red;stroke-width:8"'*(k=='median'and i in g))
+ for x in c:
+  t=V('#',x)
+  if F(x)&gt;e:h+=T(F(x),y+62,t);e=F(x)+16*len(t)
+ for x in z:a=F(x);h+=L('red',(a,y+5),(a+19,y+36),(a-19,y+36),(a,y+5),e='fill:red')
+ t=n+' '+', '.join(V('#',x)for x in z);w=8*len(t)+20;see(h+(T(min(max(F(sum(z)/len(z)),w),900-w),y+108,t)if z else''),y+140)
+def grid(p,q,A,G,f,g):
+ l=min(260,max(80,17*len(q)));w=min(110,(800-l)/len(A));e=min(w,62);X=(940+l-w*len(A))/2;h=T(X+w*len(A)/2,28,p)+T(X-l-20,76,q,l,'start')
+ for i,a in Z(A):
+  x=X+w*i+w/2;h+=T(x,76,a,w)
+  for j,b in Z(G):y=108+e*j;h+=T(X-14,y+e/2,b,l,'end')*(i&lt;1)+B(x-w/2,y,w,e,C(1)if g(a,b)else'#fff')+T(x,y+e/2,f(a,b),w-10)
+ see(h,125+e*len(G))
+def graph(p,q,*R):
+ h='';D=[(min(0,*s),max(0,*s))for s in zip(*[s for n,*P in R for s in P])];F=lambda*s:[c+m*(v-a)/(b-a)for c,m,v,(a,b)in zip((110,470),(740,-400),s,D)]
+ for i,(a,b)in Z(D):
+  r=b-a;k=10**np.floor(np.log10(r/2));k*=[1,2,5][min(2,int(r/k/8))]
+  for t in range(int(np.ceil(a/k)),int(b/k+1.01)):
+   t*=k
+   if t&lt;=b:x,y=F(D[0][0],t)if i else F(t,D[1][0]);h+=L('#ddd'if t else E,(x,y),(850,y)if i else(x,70),e='stroke-width:2')+T(*((60,y)if i else(x,500)),V('#',t),90)
+ for i,(n,*P)in Z(R):P=[F(*s)for s in P];h+=L(C(i,55),*P)if P[1:]else O(*P[0],11,C(i,55))
+ see(h+T(850,545,p,700,'end')+T(30,28,q,800,'start')+key(575,[(i,r[0])for i,r in Z(R)]),585+42*len(R))
+def when(u,o,*Q):
+ o=o or()
+ a=[v for e in Q for v in e[1:]]+[*o[:1]];p=min(a);F=lambda v:70+760*(v-p)/(max(a)-p or 1);G=lambda x,w:min(max(x,w+9),891-w);b=60+92*len(Q);h=L(E,(40,b),(870,b),(855,b-10),(870,b),(855,b+10));n=-99;y=-14
+ if o:n=F(o[0]);h+=L(E,(n,50),(n,b),e=M)+T(G(n,8*len(o[1])),26,o[1])
+ for j,(t,*v)in Z(Q):
+  y+=92;t+=' '*bool(u)+u.replace('#',('–'if len(v)&lt;3 else', ').join(map(str,v)));w=min(440,8*len(t)+12);s=[*map(F,v)];x=G(sum(s)/len(s),w)
+  if abs(x-n)&lt;w:f,g=((9,n)if n&gt;450 else(n,891));w=min(w,(g-f)/2);x=min(max(x,f+w),g-w)
+  h+=T(x,y,t,2*w)+(B(s[0],y+22,s[1]-s[0],30,C(j))if len(v)==2 else''.join(O(q,y+37,12,C(j,55))for q in s))
+ see(h,b+30)
+def shape(u,n,P,s=0,h=0):
+ if len(P)&lt;3:a,b=np.radians(P);P=0,1,np.exp(1j*a)*np.sin(b)/np.sin(a+b)
+ else:P=[complex(*p)for p in P]
+ P=ar(P);q=np.roll(P,-1);d=q-P;l=abs(d);v=d/l;A=(P.conj()*q).imag.sum()/2;g=np.sign(A);x=P.real;y=P.imag;m=min(x)+1j*min(y);w=np.ptp(x);z=np.ptp(y);k=min(560/w,360/z);F=lambda c:(450+k*((c-m).real-w/2),60+k*(z-(c-m).imag));o=L(E,*map(F,[*P,P[0]]),e='stroke-linejoin:round;fill:'+C(1));t=u!='°'and max(w,z)&lt;13 and max(abs(d.real*d.imag))&lt;1e-9
+ for c in[m+x+1j*y+.5+.5j for x in range(int(w*t))for y in range(int(z))]:
+  if sum((a.imag&gt;c.imag)!=(b.imag&gt;c.imag)and a.real&gt;c.real for a,b in zip(P,q))%2:o+=B(*F(c-.5+.5j),k,k,C(1))
+ for i,a in Z(P):
+  e=-v[i-1];r=np.degrees(np.angle(e/v[i])*g)%360
+  if abs(r-90)&lt;.1 and not t:f=24/k;o+=L(E,F(a+f*v[i]),F(a+f*v[i]+f*e),F(a+f*e),e='stroke-width:3')
+  if u=='°':o+=T(*F(a+v[i]*np.exp(1j*g*np.radians(r/2))*min(130,8+36/np.sin(np.radians(r/2)))/k),V('#°',round(r,1)))
+  else:c=s[i]if s else V(u,l[i]);f=-1j*g*v[i];f*=abs(f.real)*8*len(c)+abs(f.imag)*12+18;x,y=F(a+d[i]/2);o+=T(x+f.real,y-f.imag,c)
+ if h:a=P[-1];b=P[0]+v[0]*((a-P[0])/v[0]).real;c=V(u,abs(a-b));x,y=F((a+b)/2);o+=L('red',F(a),F(b),e=M)+T(x+8*len(c)+16,y,c)
+ y=z*k+(130 if u!='°'else 95);see(o+T(450,y,n.replace('#A',V('#',abs(A))).replace('#P',V('#',sum(l)))),y+30*bool(n))
+def circle(u,r,a,b,n=''):see(O(450,220,190,C(0))+L(C(1,35),(260,220),(640,220),e=M)+L(C(6,55),(450,220),(585,86))+O(450,220,8,E)+key(440,[(6,a+' '+V(u,r)),(1,b+' '+V(u,2*r))])+T(450,540,n.replace('#A',V('#',np.pi*r*r)).replace('#P',V('#',2*np.pi*r))),565)
+tap=lambda q,a:f'&lt;details&gt;&lt;summary&gt;&lt;h4&gt;{q}&lt;/h4&gt;&lt;/summary&gt;&lt;p class=box&gt;{a}&lt;/p&gt;&lt;/details&gt;'
+flip=lambda*R:f'&lt;div class=g&gt;{"".join(tap(*r)for r in R)}&lt;/div&gt;'
+def quiz(q,*A,right=0,wrong=()):
+ global K;assert'__'not in q,'no gaps: Which sentence is right?';assert not q or right and wrong and not A,'quiz(q,right=(choice,why),wrong=[(choice,why)])';A=[right,*wrong]if q else A;K+=1;j=K%3*bool(q);A=[(a,'✗✓'[i&lt;1]*bool(q)+' '+b)for i,(a,b)in Z(A)];A=[*zip('abc',A[j:]+A[:j])];return(f'&lt;p&gt;&lt;b&gt;{q}&lt;/b&gt;&lt;/p&gt;&lt;div class=pick&gt;'if q else'&lt;div class="pick m"&gt;')+''.join(f'&lt;label&gt;&lt;input type=radio name=q{K} value={v}{" checked"*(q+v=="a")}&gt;&lt;span&gt;{a}&lt;/span&gt;&lt;/label&gt;'for v,(a,b)in A)+''.join(f'&lt;div{" class=box"*bool(q)} at={v}&gt;{b}&lt;/div&gt;'for v,(a,b)in A)+'&lt;/div&gt;'
+def save(n,q,t,o,*z):
+ card=z[-1]
+ Y=lambda x:' '+G(r'\W+',' ',x.lower())+' '
+ D=card.split('&lt;section')[2:];V=H('&lt;svg.*?&lt;/svg&gt;',''.join(D),re.S);assert len({*V})==len(V),'same picture in two parts: each its own, with its own numbers'
+ for x in D:
+  m=re.search('"k s"&gt;(.*?)&lt;/p&gt;(.*)',x,re.S);assert not m or any(Y(b)in Y(m[1])for b in H('&lt;b&gt;(.*?)&lt;/b&gt;',m[2])),f'heading, text, tap explain "{m[1]}", its words in &lt;b&gt;'
+ a,c,b=card.partition('&lt;/section&gt;');assert not re.search('&lt;table|class=.?(pick|g&gt;)',a),'first part: h1, picture, 1 question';card=G('"0 0 900 (\\d+)',lambda m:f'"0 -48 900 {int(m[1])+48}',a)+c+b.replace('"0 -48 900 648','"0 0 900 600')
+ if z[1:]:card=G('&lt;div class=n&gt;(.*?)&lt;/div&gt;',lambda m:f'&lt;div class="n d"&gt;{m[1]}&lt;/div&gt;&lt;p class=q&gt;{z[0]}&lt;/p&gt;',card)
+ X=card.split('&lt;/section&gt;');R=[H('id=s(.) ',x)for x in X];r=sum(R,[]);assert not r or'pick m'in card or max(map(len,R))&lt;2 and all(r.count(i)==1 for i in'234'),'scenes 2, 3, 4: each once, own part'
+ e=max(i*('&lt;svg'in x)for i,x in Z(X));Q=[x for x in X[1:e]if'&lt;svg'not in x and re.search('class=(pick|g)&gt;',x)];card='&lt;/section&gt;'.join([x for x in X[:e]if x not in Q]+[X[e]]+Q+X[e+1:])
+ c=iter(['v']+['f2','f3','w','f']*9);card=G('&lt;section[^&gt;]*&gt;',lambda m:f'&lt;section class={next(c)}&gt;',G(r'&lt;h2&gt;\d+\s*[.):–-]+\s+','&lt;h2&gt;',card)+f'&lt;section&gt;&lt;h2&gt;{o}&lt;/h2&gt;&lt;p class=l&gt;&lt;/p&gt;&lt;/section&gt;');l='b'*('3b'in q)+'c'*('3c'in q);t='bofomoplwaspmiarchhiecbigephmala'.find(t[:2].lower())//2%8;w=max(map(len,card.split('h1&gt;')[1][:-2].split()));v=','.join(f'.pick:has([value={x}]:checked)&gt;[at={x}]'for x in'abc');h=f'&lt;!doctype html&gt;&lt;head&gt;&lt;meta charset=utf-8&gt;&lt;title&gt;{n}&lt;/title&gt;&lt;link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..900&amp;family=Kalam:wght@700"&gt;&lt;style&gt;{STYLE}{v}{{display:block}}h1{{font-size:{min(136,1450//w)}px;line-height:{1-.14*(l!='b')}}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;main dir=auto class="{l}" style="--h:{[20,55,90,140,220,255,300,345][t]};--h2:{[250,230,255,90,60,85,75,175][t]}"&gt;{card}&lt;/main&gt;&lt;/body&gt;';f='/mnt/data/%s.html'%(G(r'\W+','-',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode()).strip('-')or'card');open(f,'w').write(h);print('link',f)
+ try:m=shot(G('&lt;link.*?&gt;','',h).replace('&lt;details','&lt;details open')).reduce(2);k=m.height//4+9;z=I.new('RGB',(1840,k),'white');[z.paste(m.crop((0,k*i,450,k*i+k)),(460*i,0))for i in range(4)];display(z)
+ except:print('?')
+STYLE='''main{--d:oklch(26% .09 var(--h));--i:oklch(84% .16 var(--h2));--f:oklch(85% .14 var(--h));--f2:oklch(89% .11 var(--h2));--f3:oklch(92% .12 calc(var(--h) + 80));max-width:900px;margin:auto;color:var(--d);font:25px/1.45 Alegreya,Georgia}*{box-sizing:border-box}body,h4{margin:0}p{margin:0 0 20px}h1,h2,svg,.g,.pick,table{margin:0 0 26px}h1,h2{font:900 66px/1 Alegreya}
+section{padding:112px 56px 88px;margin-top:-48px;background:#fff}section,.v svg{clip-path:polygon(0 48px,100% 0,100% 100%,0 100%)}.f,.v{background:var(--f)}.f2{background:var(--f2);--i:#fff}.f3{background:var(--f3)}.v{padding-top:64px;margin:0;clip-path:none;font-size:32px}section&gt;p b{background:linear-gradient(#0000 56%,var(--i) 0)}
+.k{font:700 30px/1.35 Kalam;color:oklch(57% .21 var(--h))}svg{direction:ltr;background:#fff;display:block;width:100%;border-radius:28px;stroke:var(--d);stroke-width:3;fill:#fff}.v svg{width:900px;margin:0 -56px 34px;border-radius:0}svg text{font:700 25px Kalam;fill:var(--d);stroke:none;text-anchor:middle}summary{list-style:none}
+::-webkit-details-marker{display:none}label{position:relative;display:inline-block;margin:0 10px 16px 0}input{position:absolute;opacity:0}table,.box,.l,label span,summary h4,.n span{background:#fff;border:3px solid var(--d);border-radius:24px}
+label span,summary h4{display:inline-block;padding:11px 28px 9px;box-shadow:0 5px var(--d);font-size:24px;font-weight:750}:checked+span,[open] h4,th{background:var(--d);color:#fff}.box{padding:20px 26px 150px;margin:14px 0 26px}.l{height:459px;background:repeating-linear-gradient(#fff 0 54px,var(--f) 0 57px)}.g{display:grid;grid:auto/1fr 1fr;gap:20px;align-items:start}.g h4{display:block;padding:26px;min-height:130px}.pick&gt;[at]{display:none}:not(.g)&gt;details{margin:0 0 24px}
+.n{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px;justify-content:center}.v .n{margin:-10px 0 26px}.n span{position:relative;font:700 27px/1 Kalam;padding:13px 24px 9px}.d span{margin-top:14px;padding-top:17px}.d span:before{content:"";position:absolute;left:50%;top:-13px;width:18px;height:18px;margin-left:-12px;border-radius:50%;background:#fff;border:3px solid var(--d)}.q{font:700 24px/1.3 Kalam;text-align:center}
+.b :is(h1,h2,h4,label){font-family:Kalam}.c{--f:#fff;--f2:#fff;--f3:#fff}
+table{width:100%;border-spacing:0;overflow:hidden}th,td{padding:14px 22px;text-align:start}td{border-top:2px solid var(--f)}
+.m div{animation:in 1.8s}@keyframes in{from{opacity:.15}}.m label:has(:checked),.m :has(:checked)+label+label,.m label:has(+label&gt;[value=c]:checked){display:none}.m label:first-child span{padding:4px 16px}'''
+#2
+PAINTING: load("/mnt/data/...") the one with fewer WRONG (1c: both). LOOK at each scene: which words of the plan are BIG and plain in it? Only those go under it: {pic(2,"pulp, water, vat")}, in the language of MY TOPIC ("la falda"); its text uses them. Grammar: {pic(1,"its sentence")}, the plan's, word for word, the same for 2, 3, 4; heading, text and tap of each part explain ITS sentence, that one's words in &lt;b&gt;. Dots: say in the text what each colour is.
+DRAWINGS (all of an exact topic, first): give only numbers and short names, "#" = where the number goes ("£#", "# km"), as in the text. Only these calls, nothing drawn from their inner parts (T, B, L, O, see). None fits? A table or formula instead. My language writes 2,5? First dec=','.
+- cols("# km",("Everest",8.8),("Mont Blanc",4.8)): compare values
+- bar("#%",[("off",25),("you pay",75)]): shares of a whole, sums; more [...] = more bars, same scale
+- frac(("3/4 − 1/4 = 2/4",4,3,1)): name, parts, filled, of these taken away; more (...) below
+- dots("mean","Mean",2,4,6,8): numbers on a line; or "median", "mode"
+- grid("Die 1","Die 2",range(1,7),range(1,7),lambda a,b:a+b,lambda a,b:a+b==7): what is in a cell, which are coloured
+- graph("x","y",("y = 2x",(0,0),(5,10)),("start",(0,0))): lines, points; a curve needs 20 points
+- when("#",(2026,"now"),("war",1914,1918),("election",2024)): time line; 1 number = moment, 2 = from, to, 3 = again and again; () = no now
+- shape("cm","Area = #A cm²",[(0,0),(14,0),(5,12)],h=1): corners in real units, any straight shape; #A, #P (perimeter) worked out; h=1 height on the first side; s=["a","b","c"] = side names, first = corner 1 to 2. shape("°","",(50,70)): triangle from 2 angles
+- circle("cm",3,"radius","diameter","Area = #A cm², circumference = #P cm")
+Each comes back with its number. LOOK: does it show what the text says?
+Then card=f'''(parts)''';save("TITLE","my 5 LETTERS","SUBJECT","My notes","Draw a line from each word to its part.",card): all in my language, only SUBJECT = nearest of body, food, water, space, arts, chemistry, history, economics, biology, geography, physics, maths, language. Error: mend, run again.
+save() shows the whole card, taps open. LOOK: anything untrue, bad grammar, twice, cut off, a picture that does not show its text and words? Mend, save() again.
+
+ONLY THESE PARTS
+&lt;section&gt;&lt;h1&gt;2 to 4 words&lt;/h1&gt;{pic(1,"...")}&lt;p&gt;a question&lt;/p&gt;&lt;/section&gt; nothing else in this one
+Then parts: 3 (1a), 5 (1b), 7 (1c). Painting: scenes 2, 3, 4, then (1b, 1c) a table, then a drawing, formula or pick, more for 1c. Exact: a drawing wherever a call fits, with the numbers of ITS part; one part a worked example.
+Each its own &lt;section&gt;: ONE &lt;h2&gt; with the point, ONE big thing, up to 40 words of &lt;p&gt; about THIS big thing (no step left out that a school book names), key words &lt;b&gt;, one {tap("Why does ice float?","It is lighter than water.")}: a question that makes me think, and its answer.
+Big things: {pic(2,"...")} = scene 2, {pic(11)} = drawing 11, each once. &lt;table&gt;, first row &lt;th&gt;. &lt;p class=k&gt;formula&lt;/p&gt;. To compare: {quiz("",("Before",pic(3,"...")+"&lt;p&gt;...&lt;/p&gt;"),("After","..."))}
+Extra, own &lt;section&gt; and &lt;h2&gt; each:
+4a: 3 or 4 times {quiz("question",right=("choice","why"),wrong=[("choice","why"),("choice","why")])}: it mixes them and puts ✓ ✗. Whole questions, no gaps ("Which sentence is right?"). Only ONE choice may be right: try each.
+4b: {flip(("front","back"),...)} 6 to 10
+4c, only if I gave a source: tap("Page 12","&lt;img width=100%&gt;")
+4d: &lt;p class=k&gt;, a rhyme or first letters that really help, never the rule again
+5b: {quiz("",("Restart",scene),("Play",scene),("Play on",scene))}
+2a: easy words (age 14), explain new ones. 2b: real terms. 2c: exam facts, mix-ups.
+Text only in h1 to h4, p, li, td. No script or web picture. Work out every number by Python. No image maker? Drawings, tables.
+
+LAST: link to exactly the file save() names, and "Download it. In Lekhin: Library, + New, HTML card."
+
+Now STEP 1 only, every line of it in the language of MY TOPIC. MY TOPIC: </textarea>
         </div>
       </div>
       <div class="make-more" id="makeMore">
         <article class="make-card" id="put-in-lekhin" data-group>
           <h3 class="make-part" data-rise><span>2</span>Put it in Lekhin</h3>
-          <p data-rise><b>On your iPad.</b> Adding your own cards needs Lekhin Pro. In Lekhin, open the Library or a folder. Tap <b>+</b> at the top right, then <b>HTML card</b>, and pick your file (look in Recents or Downloads). It is copied into that folder and opens. One file at a time, up to 25 MB.</p>
+          <p data-rise><b>On your iPad.</b> Adding your own cards needs Lekhin Pro. In Lekhin, open the Library or a folder. Tap <b>+ New</b> at the top right, then <b>HTML card</b>, and pick your file (look in Recents or Downloads). It is copied into that folder and opens. One file at a time, up to 25 MB.</p>
           <p data-rise><b>From your PC.</b> Get Card Sync for Windows from the Microsoft Store and drop the file into its window. Your iPad gets it the next time you open Lekhin. <a class="link" href="#get-sync">About Card Sync</a></p>
           <p data-rise><b>From a Mac.</b> Send the file to your iPad with AirDrop or iCloud Drive, save it to Files, then add it as above.</p>
         </article>
@@ -2637,7 +2876,7 @@ How to build it:
         <div class="tool" data-rise><h3>Shapes</h3><p>Draw a shape and hold: it turns neat.</p></div>
         <div class="tool" data-rise><h3>Lasso</h3><p>Circle some writing to move it, copy it or change its colour.</p></div>
       </div>
-      <p class="tools-also" data-rise><b>Also inside:</b> text boxes, a ruler, a laser pointer, scribble a word away to erase it, stamps of your own shapes, blank, lined, dotted, squared and Cornell paper, folders, quick notes, tabs, PDF import (Lekhin Pro), and backups in one file.</p>
+      <p class="tools-also" data-rise><b>Also inside:</b> text boxes, a ruler, a laser pointer, scribble a word away to erase it, stamps of your own shapes, blank, lined, dotted, squared and Cornell paper, folders, quick notes, tabs, side notes you pin to a spot, PDF import and iCloud sync (Lekhin Pro), and backups in one file.</p>
     </div>
   </section>
 
@@ -2722,11 +2961,17 @@ How to build it:
         <details class="qa-item" data-rise><summary>Do I need an account?<i aria-hidden="true"></i></summary>
           <div class="qa-a"><p>Not for your notes, and not for Lekhin Pro: you buy it with the Apple Account already on your iPad. The Study Café signs you in on its own without an email or password, so all you choose is a café name.</p></div></details>
         <details class="qa-item" data-rise><summary>Does it work without the internet?<i aria-hidden="true"></i></summary>
-          <div class="qa-a"><p>Yes. Notebooks, cards, the pens, PDFs and handwriting search all work offline. The café and its voice rooms need the internet, and Card Sync needs your home Wi-Fi.</p></div></details>
+          <div class="qa-a"><p>Yes. Notebooks, cards, the pens, PDFs and handwriting search all work offline. The café and its voice rooms, iCloud sync and cards from ChatGPT need the internet, and Card Sync needs your home Wi-Fi.</p></div></details>
+        <details class="qa-item" data-rise><summary>Can I have my notes on two iPads?<i aria-hidden="true"></i></summary>
+          <div class="qa-a"><p>Yes, with Lekhin Pro and iPadOS 17 or newer. In Lekhin, open Library, then More, then iCloud sync, and turn it on, on each iPad with the same Apple Account. Your notebooks, PDFs, Topic Cards and the writing on them are copied to your own iCloud, so you need enough room there. If Pro ends, sync pauses and every note stays on your iPad.</p></div></details>
+        <details class="qa-item" data-rise><summary>I deleted a notebook by mistake. Is it gone?<i aria-hidden="true"></i></summary>
+          <div class="qa-a"><p>Not for 30 days. In Lekhin, open Library, then More, then Recently deleted, and tap Put back. A folder comes back with everything in it.</p></div></details>
+        <details class="qa-item" data-rise><summary>Can ChatGPT send a card straight to my iPad?<i aria-hidden="true"></i></summary>
+          <div class="qa-a"><p>Yes. Use the Lekhin Notes plugin in ChatGPT with your own ChatGPT account, and link it once with the code Lekhin shows. The card waits under Received cards. Reading it needs nothing more; saving it to your notes, to write on it, is part of Lekhin Pro. AI can make mistakes, so check what you study. <a href="ai/">See the steps</a>.</p></div></details>
         <details class="qa-item" data-rise><summary>Can I bring my notes from another app?<i aria-hidden="true"></i></summary>
           <div class="qa-a"><p>Yes, with Lekhin Pro. Export your notebooks from the old app as PDFs, then use Import PDF in Lekhin and keep writing on them.</p></div></details>
         <details class="qa-item" data-rise><summary>How much does it cost, and where do I get it?<i aria-hidden="true"></i></summary>
-          <div class="qa-a"><p>Lekhin Notes is free to download, with no ads. The study café, the 4 lessons and up to 5 notebooks are free, always. Lekhin Pro, yearly (the first week free) or paid once, adds importing PDFs and HTML topic cards, Card Sync, using your own topic cards, sending notes and cards in the café, saving the cards friends send you, and as many notebooks as you need. You buy it inside the app, and Apple handles the payment. If your plan ends, nothing is deleted. If you used Lekhin before version 1.1, everything you made stays usable. The prices are <a href="#pricing">just below</a>. Get it on the <a href="https://apps.apple.com/app/id6831289795">App Store</a>, for iPad.</p></div></details>
+          <div class="qa-a"><p>Lekhin Notes is free to download, with no ads. The study café, the 4 lessons, the three example cards and up to 5 notebooks are free, always. Lekhin Pro, yearly (the first week free) or paid once, adds importing PDFs and your own Topic Cards (HTML cards), iCloud sync between your iPads, Card Sync, sending notes and cards in the café, saving the cards you receive, and as many notebooks as you need. You buy it inside the app, and Apple handles the payment. If your plan ends, nothing is deleted. If you used Lekhin before version 1.1, everything you made stays usable. The prices are <a href="#pricing">just below</a>. Get it on the <a href="https://apps.apple.com/app/id6831289795">App Store</a>, for iPad.</p></div></details>
       </div>
     </div>
   </section>
@@ -2751,7 +2996,7 @@ How to build it:
           <a class="btn pr-line" href="https://apps.apple.com/app/id6831289795">Get it free<span class="vh">, on the App Store</span></a>
           <p class="pr-note">Opens the App Store. Lekhin is for iPad.</p>
           <p class="pr-what-lead">What you get:</p>
-          <ul class="pr-what"><li>Up to 5 notebooks, with every pen and tool</li><li>Search your handwriting</li><li>The study café: rooms, chat, voice and buddies</li><li>4 starter lessons, ready to write on</li><li>Open the cards friends send you</li></ul>
+          <ul class="pr-what"><li>Up to 5 notebooks, with every pen and tool</li><li>Search your handwriting</li><li>The study café: rooms, chat, voice and buddies</li><li>4 starter lessons and 3 example cards, ready to write on</li><li>Open the cards that friends or ChatGPT send you</li><li>Deleted notes wait 30 days in Recently deleted</li></ul>
         </article>
         <article class="pr-plan pr-pro" aria-labelledby="pr-pro-h" data-rise>
           <h3 id="pr-pro-h">Lekhin Pro <span class="pr-offer" data-launch-only>Launch offer</span></h3>
@@ -2763,7 +3008,7 @@ How to build it:
           <a class="btn" href="https://apps.apple.com/app/id6831289795">Get Lekhin, then try Pro free<span class="vh">, on the App Store</span></a>
           <p class="pr-note">Opens the App Store. You pick Pro inside the app, and Apple takes the payment. The free week comes with Yearly, once per Apple Account.</p>
           <p class="pr-what-lead">Everything in Free, plus:</p>
-          <ul class="pr-what"><li>Import PDFs and write on them</li><li>Add your own topic cards, and use everything in them</li><li>Get cards from your Windows PC with Card Sync</li><li>Send notes and cards in the café</li><li>Save the cards friends send you</li><li>As many notebooks as you need</li></ul>
+          <ul class="pr-what"><li>Import PDFs and write on them</li><li>Add your own Topic Cards (HTML cards), and use everything in them</li><li>iCloud sync between your iPads (iPadOS 17 or newer)</li><li>Get cards from your Windows PC with Card Sync</li><li>Send notes and cards in the café</li><li>Save the cards you receive, and write on them</li><li>As many notebooks as you need</li></ul>
         </article>
       </div>
       <div class="pr-phone"><button type="button" class="btn pr-line" data-send-ipad>Send this page to my iPad</button><p>Lekhin is for iPad. Open this page on your iPad to get it.</p></div>
@@ -2799,7 +3044,7 @@ How to build it:
   <div class="foot">
     <span>Lekhin Notes, for iPad</span>
     <nav aria-label="Footer">
-      <a href="#cafe">Café</a><a href="#write">Writing</a><a href="#side">Revising</a><a href="#make">Make a card</a><a href="#get-sync">Card Sync</a><a href="#sounds">Sounds</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+      <a href="#cards">Topic Cards</a><a href="#cafe">Café</a><a href="#write">Writing</a><a href="#side">Revising</a><a href="#make">Make a card</a><a href="#get-sync">Card Sync</a><a href="#sounds">Sounds</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </nav>
     <span class="yr">2026</span>
   </div>
@@ -2808,7 +3053,7 @@ How to build it:
     <nav aria-label="Help"><a href="https://lekhinnotes.com/support/">Support</a><a href="https://lekhinnotes.com/privacy/">Privacy</a><a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a></nav>
     <a class="ig-badge" href="https://www.instagram.com/lekhin_notes/" target="_blank" rel="noopener" aria-label="Lekhin Notes on Instagram: @lekhin_notes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg><span>@lekhin_notes</span></a>
   </div>
-  <p class="foot-tm">Apple, AirDrop, Apple Pencil, iCloud, iCloud Drive, iPad, iPadOS, Mac and Safari are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Lekhin Notes is not made or endorsed by Apple.</p>
+  <p class="foot-tm">Apple, AirDrop, Apple Pencil, iCloud, iCloud Drive, iPad, iPadOS, Mac and Safari are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. ChatGPT is a trademark of OpenAI. Lekhin Notes is not made or endorsed by Apple or OpenAI.</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -4267,13 +4512,13 @@ function lkBuildScene(svg) {
         ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
         document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
       } catch (e) { ok = false; }
-      if (!ok && txt.getClientRects().length) { try { var r = document.createRange(); r.selectNodeContents(txt); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} }
+      if (!ok && txt.getClientRects().length) { try { txt.focus(); txt.select(); } catch (e) {} }
       return ok;
     }
     $$('#copyPrompt, [data-copy-prompt]').forEach(function (b) {          // the full guide's button, and the one under the phone's short steps
       function done(ok) { b.textContent = ok ? 'Copied' : 'Selected: copy it'; setTimeout(function () { b.textContent = 'Copy the prompt'; }, 2400); }
       b.addEventListener('click', function () {
-        var text = txt.textContent.trim();
+        var text = txt.value;   // the prompt exactly, to its last space
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(pick(text)); });
         else done(pick(text));
       });

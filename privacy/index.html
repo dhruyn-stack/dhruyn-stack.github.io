@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lekhin Notes · Privacy Policy</title>
-<meta name="description" content="How Lekhin Notes handles your data: notes stay on your iPad; the app goes online only for the café, Card Sync, files that cards use, videos you tap, and the Lekhin plugin if you link a chat app.">
+<meta name="description" content="How Lekhin Notes handles your data: notes stay on your iPad; the app goes online only for the café, iCloud sync if you turn it on, Card Sync, files that cards use, videos you tap, and the Lekhin plugin if you link a chat app.">
 <link rel="canonical" href="https://lekhinnotes.com/privacy/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="../style.css">
@@ -18,8 +18,8 @@
   <div class="box">
     <h2 class="first">The short version</h2>
     <ul>
-      <li>Your notes stay on your iPad. We never see them.</li>
-      <li>The app goes online only for the <b>study café</b>, <b>Card Sync</b> with your own computer, cards that use files from the web, videos you tap, and the <b>Lekhin plugin</b> if you link a chat app such as ChatGPT. The café server keeps your café name, avatar, buddies, chats, the cards you share and reports (the full list is in section 2). The plugin server keeps a card only until your iPad picks it up (section 3).</li>
+      <li>Your notes stay on your iPad, and in your own iCloud if you turn on sync. We never see them.</li>
+      <li>The app goes online only for the <b>study café</b>, <b>iCloud sync</b> if you turn it on, <b>Card Sync</b> with your own computer, cards that use files from the web, videos you tap, and the <b>Lekhin plugin</b> if you link a chat app such as ChatGPT. The café server keeps your café name, avatar, buddies, chats, the cards you share and reports (the full list is in section 2). The plugin server keeps a card only until your iPad picks it up (section 3).</li>
       <li>No ads. No tracking. We never sell or share your data for advertising.</li>
     </ul>
   </div>
@@ -27,10 +27,13 @@
   <p><b>Who we are:</b> Lekhin Notes is made by Dhruvin Parmar, an independent developer. Contact: <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a>.</p>
 
   <h2>1. What stays on your iPad</h2>
-  <p>Notebooks, handwriting, typed text, topic cards, PDFs, pictures, camera scans, voice notes, clips, your café to-do list, study progress and settings are stored only on your iPad. We never receive them. A backup goes only where you choose to save it (for example the Files app or iCloud Drive), under your own Apple account. If iCloud Backup is on, Apple's backup of your iPad includes your notes too.</p>
+  <p>Unless you turn on iCloud sync (below), notebooks, handwriting, typed text, topic cards, PDFs, pictures, camera scans, voice notes, clips, your café to-do list, study progress and settings are stored only on your iPad. We never receive them. A backup goes only where you choose to save it (for example the Files app or iCloud Drive), under your own Apple account. If iCloud Backup is on, Apple's backup of your iPad includes your notes too.</p>
+  <p><b>iCloud sync</b> (Lekhin 1.3 or later, part of Lekhin Pro) is off until you turn it on. When it is on, the app copies your notebooks, PDFs, Topic Cards, everything written, drawn, added or recorded in them, and your pens and colours to your own iCloud, so your other iPads have them. They go from your iPad to Apple, never to our servers, and we can't see them there. Apple's privacy policy covers your iCloud. You can turn sync off at any time: your notes stay on your iPad, and the copy in your iCloud stays until you tap Remove Lekhin's notes from iCloud (Library › More › iCloud sync).</p>
+  <p><b>Recently deleted:</b> a notebook, card or folder you delete stays on your iPad for 30 days so you can put it back, and is then removed. Delete now removes it at once.</p>
   <p>The camera is used only when you take a photo or scan a page into a notebook. The microphone is used only when you record a voice note, or when you switch voice on in a private café.</p>
   <p><b>Card Sync</b> with your own computer works over your Wi-Fi, straight between your devices. It never passes through our server. It is protected by the pairing code and encrypted on the way.</p>
-  <p><b>Cards from the web:</b> a card you add can use files on the internet (fonts, pictures, chart tools). The first time you open a card, and each time it changes, the app runs it once, out of sight, for up to 2 minutes, to download those files. During that run the card's own code can reach public websites, so those sites (and any tracking code inside the card) see your device's internet address. The card's code sees only that card, nothing else in the app. After that the card works with no internet, and links inside it do nothing. A YouTube video's picture is downloaded in that run; the video plays from YouTube or Vimeo only when you tap it, and their own privacy policy applies while it plays.</p>
+  <p><b>Cards from the web:</b> a card you add, or one your linked ChatGPT sends you, can use files on the internet (fonts, pictures, chart tools). When a card is added, and each time it changes, the app runs it once, out of sight, for up to 2 minutes, to download those files. During that run the card's own code can reach public websites, so those sites (and any tracking code inside the card) see your device's internet address. The card's code sees only that card, nothing else in the app. After that the card works with no internet, and links inside it do nothing. A YouTube video's picture is downloaded in that run; the video plays from YouTube or Vimeo only when you tap it, and their own privacy policy applies while it plays.</p>
+  <p><b>Cards from friends never use the internet:</b> not when the app checks them, not when you open them and not after you save them. A YouTube or Vimeo video in one plays only after you say yes.</p>
 
   <h2>2. What the study café keeps on our server</h2>
   <p>When you first open the café, the app makes an <b>anonymous café account</b>: no email, no phone number, no password. The café server (Supabase, hosted in Mumbai, India) keeps:</p>
@@ -51,7 +54,7 @@
   <p><b>Voice and "Show my page" are live only.</b> Voice in a private café goes through LiveKit, a voice relay service, while you talk. To join voice, LiveKit gets your café account id and café name, and it may keep a record of each call (the room, who joined, and when). "Show my page" goes through the café server while you show it. Neither is recorded or saved. The café server only notes the time you join voice, and keeps only your latest day of these; all of them go when you delete your café account.</p>
 
   <h2>3. The Lekhin plugin for chat apps</h2>
-  <p>This part starts with Lekhin 1.3. If you link a chat app such as ChatGPT to Lekhin (the Card prompt icon at the top of Lekhin's Library, then ChatGPT), that chat app can send Topic Cards to your Library through our plugin server (Supabase, hosted in Tokyo, Japan, reached through plugin.lekhinnotes.com). No account, email, phone number or password is needed. The plugin server keeps:</p>
+  <p>This part starts with Lekhin 1.3. If you link a chat app such as ChatGPT to Lekhin (the page icon at the top of Lekhin's Library, then ChatGPT), that chat app can send Topic Cards to your Library through our plugin server (Supabase, hosted in Tokyo, Japan, reached through plugin.lekhinnotes.com). No account, email, phone number or password is needed. The plugin server keeps:</p>
   <table>
     <tr><th>Data</th><th>Why</th></tr>
     <tr><td>A random Library id, and when your iPad last checked for cards</td><td>To know which Library a card is for</td></tr>
@@ -62,7 +65,7 @@
   </table>
   <p>The plugin <b>never</b> gets your notes, handwriting, other cards, café data, your name or your location. It can't read, change or delete anything in Lekhin. Your chat stays with the chat app, under its own privacy policy: it sends us only the cards you ask it to send.</p>
   <p><b>How long:</b> a card's content is deleted as soon as your iPad picks it up. The rest of its record (title, size, times), and any card not picked up, go after 7 days; half-sent cards after 1 day; link codes after 1 minute; link keys when they run out; everything about your iPad's Library at once when you unlink (see Stop); the counts after 2 days. Your iPad's Library id goes after 30 days without use if no chat app is linked, and after 90 days without use in any case. Things that have run out stop working at once and are removed at the next clean-up, which runs every 6 hours. The Library page for web browsers (plugin.lekhinnotes.com/library) keeps its cards on our server until you tap Remove, 7 days at most, and the page's Library is deleted with everything in it after 30 days without use.</p>
-  <p><b>Stop:</b> in Lekhin, tap the <b>Card prompt</b> icon, then <b>Unlink ChatGPT</b>. That stops every linked chat app at once and deletes everything our server keeps for your iPad's Library: its id, link keys and codes, and any card still waiting there. Cards already in Lekhin stay on your iPad. If your iPad is offline at that moment, Lekhin forgets the link on the iPad straight away, and our server removes the rest after 90 days without use. You can also email us to have it deleted.</p>
+  <p><b>Stop:</b> in Lekhin, tap the page icon at the top of the Library, then <b>Unlink ChatGPT</b>. That stops every linked chat app at once and deletes everything our server keeps for your iPad's Library: its id, link keys and codes, and any card still waiting there. Cards already in Lekhin stay on your iPad. If your iPad is offline at that moment, Lekhin forgets the link on the iPad straight away, and our server removes the rest after 90 days without use. You can also email us to have it deleted.</p>
 
   <h2>4. Who else handles the data</h2>
   <ul>
@@ -86,7 +89,7 @@
   <h2>6. Delete your data</h2>
   <ul>
     <li><b>In the app:</b> Library › More › <b>About &amp; privacy</b> › <b>Delete my café account</b>. Or inside the café: tap yourself › Change my name › <b>Delete my café account</b>.</li>
-    <li><b>The plugin:</b> in Lekhin, tap the <b>Card prompt</b> icon, then <b>Unlink ChatGPT</b>. That stops every linked chat app and deletes everything the plugin server holds for your Library.</li>
+    <li><b>The plugin:</b> in Lekhin, tap the page icon at the top of the Library, then <b>Unlink ChatGPT</b>. That stops every linked chat app and deletes everything the plugin server holds for your Library.</li>
     <li><b>By email:</b> write to <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a> and we delete it within 30 days.</li>
     <li>Your notes on the iPad are yours: delete them in the app, or delete the app.</li>
     <li>Deleting the app does not delete your café account. Use <b>Delete my café account</b> first.</li>
