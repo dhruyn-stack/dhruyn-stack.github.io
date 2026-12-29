@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lekhin Notes · Topic Cards from ChatGPT</title>
-<meta name="description" content="Ask ChatGPT for a Topic Card on anything you study and send it to your Lekhin Library on iPad.">
+<title>The Lekhin Notes plugin in ChatGPT: Topic Cards for iPad</title>
+<meta name="description" content="Link the Lekhin Notes plugin in ChatGPT with a code, ask for a Topic Card on anything you study, and open it in Lekhin on your iPad. The four steps.">
 <link rel="canonical" href="https://lekhinnotes.com/ai/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="../style.css">
 <style>
+  .go { display: inline-block; background: var(--wine); color: var(--paper); border-radius: 999px; padding: 12px 24px; margin: 0 0 18px; font-weight: 600; text-decoration: none; }
+  .go:hover { text-decoration: underline; }
   .soon { display: inline-block; background: var(--wine-soft); color: var(--wine); border-radius: 14px; padding: 10px 16px; margin: 0 0 8px; font-size: 16px; }
   .steps { list-style: none; padding: 0; margin: 18px 0; counter-reset: step; }
   .steps > li { counter-increment: step; position: relative; background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px 20px 72px; margin: 12px 0; }
@@ -25,6 +27,7 @@
   figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
   figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }
   code { overflow-wrap: anywhere; }
+  h1 { text-wrap: balance; }
   @media (max-width: 460px) {
     .steps > li { padding: 18px 16px 18px 16px; }
     .steps > li::before { position: static; display: block; margin-bottom: 8px; }
@@ -35,9 +38,10 @@
 <body>
 <main>
   <p class="kicker"><a href="../">Lekhin Notes</a></p>
-  <h1>Topic Cards from ChatGPT</h1>
-  <p class="lede">Ask ChatGPT for a Topic Card on anything you study, and send it to your Lekhin Library on iPad.</p>
-  <p class="soon"><b>You need:</b> Lekhin 1.3 or later on your iPad, and your own ChatGPT account. <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b216acef83881919c4474a18a9df411">Open the Lekhin Notes plugin</a></p>
+  <h1>The Lekhin Notes plugin in ChatGPT</h1>
+  <p class="lede">Ask for a Topic Card (HTML card) on anything you study, and it comes to your Lekhin Library on iPad.</p>
+  <p style="margin:0"><a class="go" href="https://chatgpt.com/plugins/plugin_asdk_app_6b216acef83881919c4474a18a9df411">Open the plugin</a></p>
+  <p class="soon"><b>You need:</b> Lekhin 1.3 or later on your iPad, and your own ChatGPT account.</p>
 
   <figure>
     <img src="topic-card.jpg" alt="A Topic Card about the human brain open in Lekhin on an iPad, with a highlight and a handwritten word on it" width="1400" height="1423">

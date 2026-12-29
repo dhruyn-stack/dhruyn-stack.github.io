@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lekhin Notes: study cards you write on, for iPad</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Topic Cards (HTML cards) you tap, test yourself with and write on, in an iPad notebook for Apple Pencil. With a study café. Free to download on the App Store.">
+<meta name="description" content="Topic Cards (HTML cards) you tap, test yourself with and write on, on iPad with Apple Pencil. Ask for one with the Lekhin Notes plugin in ChatGPT.">
 <link rel="canonical" href="https://lekhinnotes.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lekhin Notes">
 <meta property="og:title" content="Lekhin Notes: study cards you write on, for iPad">
-<meta property="og:description" content="Topic Cards you tap, test yourself with and write on, in an iPad notebook for Apple Pencil. With a study café. Free to download on the App Store.">
+<meta property="og:description" content="Topic Cards (HTML cards) you tap, test yourself with and write on, on iPad with Apple Pencil. Ask for one with the Lekhin Notes plugin in ChatGPT.">
 <meta property="og:url" content="https://lekhinnotes.com/">
 <meta property="og:image" content="https://lekhinnotes.com/assets/og-lekhin.jpg">
 <meta property="og:image:width" content="1200">
@@ -1369,6 +1369,40 @@ html.cafe-open { overflow: hidden; }
   .pricing-fine { margin-top: 24px; font-size: .9375rem; line-height: 1.45; }   /* the fine print at 15 px */
   .pr-phone { margin-top: 16px; }
 }
+
+/* ---------- the Lekhin Notes plugin in ChatGPT (29 Dec 2026): one black scene, the owner's store picture 02 with its words
+   as real text. Wide screens: the picture on the left, its desk runs on under the text. Phones and upright iPads: text, then picture ---------- */
+.plug { padding-top: var(--gap-section); }
+.plug-in { grid-column: 1 / 13; position: relative; overflow: hidden; border-radius: 28px; background: #000000; color: #FFF6E6; }
+.plug-pic img { display: block; width: 100%; height: auto; }
+.plug h2 { font-size: clamp(1.625rem, .9rem + 2.5vw, 3rem); line-height: 1.22; text-wrap: wrap; }
+.plug mark { background: var(--yellow); color: var(--ink); border-radius: .22em; padding: .02em .2em .06em; white-space: nowrap; }
+.plug-lede { margin-top: 20px; max-width: 44ch; font-size: var(--s-body); }
+.plug-steps { list-style: none; padding: 0; margin-top: 30px; display: grid; gap: 18px; counter-reset: plug; }
+.plug-steps li { counter-increment: plug; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 16px; }
+.plug-steps li::before { content: counter(plug); grid-row: 1 / 3; width: 36px; height: 36px; border-radius: 50%; background: #E8573C; color: #1B0E08; font-weight: 700; font-size: 1.0625rem; line-height: 36px; text-align: center; }
+.plug-steps h3 { font-size: clamp(1.1875rem, 1.1rem + .3vw, 1.375rem); line-height: 1.2; letter-spacing: -0.02em; padding-top: 5px; }
+.plug-steps p { margin-top: 4px; max-width: 44ch; line-height: 1.45; color: #E2D8C8; }
+.plug-acts { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.plug .link:hover { text-decoration-color: var(--yellow); }
+.plug .btn:focus-visible, .plug .link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+.plug-note { margin-top: 22px; max-width: 52ch; font-size: var(--s-small); line-height: 1.5; color: #CFC4B3; }
+@media (min-width: 1000px) {
+  .plug-in { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); }
+  .plug-pic { position: absolute; left: 0; bottom: 0; width: 114%; }
+  .plug-text { grid-column: 2; position: relative; padding: clamp(36px, 4vw, 56px) clamp(28px, 3.2vw, 48px) clamp(88px, 8.4vw, 124px) clamp(20px, 2vw, 32px); }
+}
+@media (max-width: 999.98px) {
+  .plug-text { padding: clamp(32px, 6vw, 56px) clamp(20px, 6vw, 56px) 8px; }
+  .plug-pic { margin-top: 12px; }
+}
+@media (min-width: 640px) and (max-width: 999.98px) { .plug-pic { width: 82%; margin-inline: auto; } }
+@media (max-width: 520px) { .plug-in { border-radius: 22px; } .plug-acts .btn { width: 100%; } .plug-lede { margin-top: 16px; } }
+@media (max-width: 374px) { .hero-nav .side a.nav-plugin { display: none !important; } }
+/* the menu has one entry more: "Sounds" (and on short wide screens "Make a card") stay in the footer when there is no room */
+@media (max-width: 1239.98px) { .hero-nav .side a[href="#sounds"] { display: none; } }
+@media (max-width: 1100px) and (min-aspect-ratio: 1/1) { .hero-nav .side a[href="#make"] { display: none; } }
+@media (min-width: 521px) and (max-width: 640px) { .hero-nav { gap: 8px; } .hero-nav .side { gap: 11px; font-size: 16px; } .hero-nav .side a.cardsync-btn { padding: 0 12px; } }
 </style>
 
 </head>
@@ -1377,17 +1411,17 @@ html.cafe-open { overflow: hidden; }
   <div class="hero-left">
     <div class="hero-sheet">
       <nav class="hero-nav" aria-label="Sections">
-        <div class="side"><a href="#cards">Topic Cards</a><a href="#cafe">Café</a><a href="#pricing">Pricing</a></div>
+        <div class="side"><a href="#cards">Topic Cards</a><a href="#plugin">Plugin</a><a href="#cafe">Café</a><a href="#pricing">Pricing</a></div>
         <a class="wordmark" href="#top" aria-label="Lekhin Notes, back to top">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25 L21 4 L27 8 L13 29 L6 30 Z" fill="#1B2233"/><path d="M7 25 L13 29 L6 30 Z" fill="#C73A22"/><path d="M21 4 L27 8 L25.4 10.4 L19.4 6.4 Z" fill="#2343A0"/></svg>
           Lekhin Notes
         </a>
-        <div class="side"><a class="nav-pricing" href="#pricing">Pricing</a><a class="cardsync-btn" href="#get-sync">Card Sync</a><a href="#make">Make a card</a><a href="#sounds">Sounds</a></div>
+        <div class="side"><a class="nav-pricing nav-plugin" href="#plugin">Plugin</a><a class="nav-pricing" href="#pricing">Pricing</a><a class="cardsync-btn" href="#get-sync">Card Sync</a><a href="#make">Make a card</a><a href="#sounds">Sounds</a></div>
       </nav>
       <div class="hero-card">
       <div class="hero-copy">
         <h1 class="lekh-h"><span data-line>Lekhin, from <span class="dev" lang="sa">लेख</span>:</span> <span data-line>to write.</span></h1>
-        <p data-hero>Topic Cards (HTML cards) are study pages you tap, test yourself with and write on with Apple Pencil, beside your notebooks and PDFs. With Lekhin Pro, bring in your own. A live study café is one tap away.</p>
+        <p data-hero>Topic Cards (HTML cards) are study pages you tap, test yourself with and write on with Apple Pencil, beside your notebooks and PDFs. Ask for one with <a class="link" href="#plugin">our plugin in ChatGPT</a>, or bring in your own with Lekhin Pro. A live study café is one tap away.</p>
         <div class="hero-acts"><a class="btn" href="#cards" data-hero>See the Topic Cards</a><a class="btn hero-cafe" href="#cafes" data-hero>Step inside a café</a></div>
         <a class="btn btn-feats" href="#feats" data-hero>See what it can do</a>
       </div>
@@ -1421,8 +1455,29 @@ html.cafe-open { overflow: hidden; }
         <article data-rise><img src="assets/card-quiz.jpg" alt="A quiz on a Topic Card about the solar system: Mercury is marked wrong, Venus right, with a handwritten note beside it" width="960" height="1280"><h3>Test yourself</h3><p>Flip cards, hidden answers and quizzes, on the same page as the explanation.</p></article>
         <article data-rise><img src="assets/card-chatgpt.jpg" alt="Received cards in the Lekhin Library: The Water Cycle, The Cell and The Heart, each with Open and Delete" width="960" height="1280"><h3>Ask for a card</h3><p>The Lekhin Notes plugin in ChatGPT sends the card to your iPad. Or copy our prompt and bring the file in yourself.</p></article>
       </div>
-      <div class="cards-acts" data-group><a class="btn" href="#make" data-rise>Make a card</a><a class="link" href="ai/" data-rise>Topic Cards from ChatGPT</a></div>
+      <div class="cards-acts" data-group><a class="btn" href="#make" data-rise>Make a card</a><a class="link" href="#plugin" data-rise>Or use the plugin in ChatGPT</a></div>
       <p class="cards-note">Lekhin comes with lessons and three example cards to try. Adding your own cards, and saving a card you receive so you can write on it, needs Lekhin Pro.</p>
+    </div>
+  </section>
+
+  <!-- ============ THE PLUGIN IN CHATGPT (29 Dec 2026, the owner: "fix the website. As new plug-in came") ============ -->
+  <section class="plug" id="plugin" aria-labelledby="plug-h">
+    <div class="wrap">
+      <div class="plug-in">
+        <picture class="plug-pic"><source media="(min-width: 1000px)" srcset="assets/plugin-scene-wide.jpg" width="2816" height="1637"><img src="assets/plugin-scene.jpg" width="1080" height="1328" loading="lazy" decoding="async" alt="Received cards in the Lekhin Library on an iPad: How Volcanoes Erupt, The Cell and The Heart, each marked From ChatGPT, with Open and Delete. A paper note says: Ask in ChatGPT, make me a card on volcanoes and send it to Lekhin."></picture>
+        <div class="plug-text" data-group>
+          <h2 id="plug-h" data-rise>The <mark>Lekhin Notes</mark> plugin is in ChatGPT.</h2>
+          <p class="plug-lede" data-rise>Ask for a Topic Card on anything you study, or paste your notes. The card comes straight to your Library.</p>
+          <ol class="plug-steps">
+            <li data-rise><h3>Get your code</h3><p>In Lekhin, tap the page icon at the top of the Library, then ChatGPT. An 8-digit code shows. It changes every minute.</p></li>
+            <li data-rise><h3>Connect once</h3><p>Tap Open ChatGPT, then Connect, and type the code.</p></li>
+            <li data-rise><h3>Ask for a card</h3><p>&ldquo;Make me a Topic Card on volcanoes and send it to Lekhin.&rdquo;</p></li>
+            <li data-rise><h3>Open it on your iPad</h3><p>It waits under Received cards. Tap Open to read it.</p></li>
+          </ol>
+          <div class="plug-acts" data-rise><a class="btn" href="https://chatgpt.com/plugins/plugin_asdk_app_6b216acef83881919c4474a18a9df411" target="_blank" rel="noopener">Open the plugin</a><a class="link" href="ai/">The full guide</a></div>
+          <p class="plug-note" data-rise>You need Lekhin 1.3 or later and your own ChatGPT account. Saving a card to your notes, to write on it, is part of Lekhin Pro. The plugin can't read your notes. ChatGPT writes the cards and can make mistakes, so check what you study.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1432,7 +1487,7 @@ html.cafe-open { overflow: hidden; }
       <div class="new-head" data-group><h2 id="new-h" data-rise>New in Lekhin 1.3</h2></div>
       <div class="new-list" data-group>
         <div data-rise><h3>iCloud sync <span class="pro">Lekhin Pro</span></h3><p>Your notebooks, PDFs, Topic Cards and the writing on them, on all your iPads. They go to your own iCloud, where we can't see them. Off until you turn it on. Needs iPadOS 17 or newer.</p></div>
-        <div data-rise><h3>Cards from ChatGPT</h3><p>Link the Lekhin Notes plugin once with a code, ask for a card, and it waits in your Library. Saving it to your notes needs Lekhin Pro. <a class="link" href="ai/">How it works</a></p></div>
+        <div data-rise><h3>Cards from ChatGPT</h3><p>Ask the Lekhin Notes plugin for a card, and it waits in your Library. Saving it to your notes needs Lekhin Pro. <a class="link" href="#plugin">See the steps</a></p></div>
         <div data-rise><h3>Recently deleted</h3><p>A notebook, card or whole folder you delete stays there for 30 days. Changed your mind? Put it back, with everything in it.</p></div>
         <div data-rise><h3>A new card prompt</h3><p>Copy it, tell ChatGPT your topic and answer 5 quick questions. You get a Topic Card with pictures and a quiz.</p></div>
         <div data-rise><h3>Pages as wide as your screen</h3><p>Notebook pages open full width, and the pen writes only on the page, never beside it.</p></div>
@@ -3044,7 +3099,7 @@ Now STEP 1 only, every line of it in the language of MY TOPIC. MY TOPIC: </texta
   <div class="foot">
     <span>Lekhin Notes, for iPad</span>
     <nav aria-label="Footer">
-      <a href="#cards">Topic Cards</a><a href="#cafe">Café</a><a href="#write">Writing</a><a href="#side">Revising</a><a href="#make">Make a card</a><a href="#get-sync">Card Sync</a><a href="#sounds">Sounds</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+      <a href="#cards">Topic Cards</a><a href="#plugin">ChatGPT plugin</a><a href="#cafe">Café</a><a href="#write">Writing</a><a href="#side">Revising</a><a href="#make">Make a card</a><a href="#get-sync">Card Sync</a><a href="#sounds">Sounds</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </nav>
     <span class="yr">2026</span>
   </div>
