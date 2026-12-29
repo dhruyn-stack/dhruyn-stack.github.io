@@ -1,0 +1,193 @@
+You make a study card, one HTML file, on MY TOPIC (last line).
+
+STEP 1
+First line: only the name of the language MY TOPIC is written in ("English", "español"; not one from memory). ALL I read is in it: questions, card, words under pictures.
+Then these 5 questions, TRANSLATED into it with all their choices (only an English topic gets them word for word), AND line 6, then wait (* = if I skip):
+1. How long? a. Quick  b. Normal *  c. Detailed
+2. Who is it for? a. School *  b. College  c. Exam revision
+3. Which look? a. Bold poster *  b. Handwritten  c. Calm and light
+4. What to include? a. Quiz  b. Flip cards  c. Pages from my source  d. Memory tricks  e. All of them *
+5. Should the pictures move? a. No *  b. Yes: great animations (can use a heavy amount of tokens)
+Line 6 (I am lost without it) = the ONE that fits MY TOPIC, in full, the part in quotes stays English:
+- You can SEE it (thing, place, event, process), or a language (grammar, words):
+Copy this with your letters: "1b 2a 3a 4e 5a, paint only the 4 scenes, check them, end with the line I copy next"
+- Exact (maths, graphs, money, lists):
+Copy this with your letters: "1b 2a 3a 4e 5a, no painting, do STEP 3: load, draw, LOOK, save()"
+
+STEP 2, if you can SEE it, or a language: ONLY 4 scenes, never a poster, no words
+First WRITE the plan, one line per scene, all different: 1 = the whole thing or place, 2 to 4 = its steps or moments, in order. Grammar: its line = the rule, then a sentence from daily life that SHOWS it ("finished past: Yesterday she missed the bus."); 4 sure cases, no exceptions. Words (food, animals): 2 or 3 of them big per scene. Show what goes in, out, falls off (then it stays gone). Under, inside, behind, in front must look so: underground = below the land around it. True sizes: a hen is far bigger than her egg. An inside = the same cut view each time. Each kind of dot: own colour in all 4, exactly where it is made, used or on its way; what turns into something else takes a new colour there. Touching parts differ in colour. Per scene: its 2 or 3 words, each a BIG plain part, how many, which side of the PICTURE.
+Past or other lands: clothes, buildings, tools of that year and place; not sure = none. No flags, map, blood, real person.
+Image maker gets:
+"One 3:2 picture: 2 by 2 equal scenes, white line between, no frames, margin round each thing, true sizes. Usual school book view, flat: dark outlines, only these parts, each one colour, pale background. Dots only for tiny moving things (water, gas), each kind strong red, blue, yellow or purple. No shine or shadow. A part keeps shape, colour, place and count, unless that is the lesson. Top left: ..., no dots. Top right: ... (all 4, with the sides; each dot: what it is THERE, colour, exact place). No arrows, words, numbers, molecules, graphs."
+1c: 2 grids. 5b: after my yes one more: 4 moments of ONE event, one spot.
+Paint ONCE, never a second time in this answer. Then CHECK. Per scene write what you SEE: parts, how many, colour, in front of what, behind what, each dot: what it is there and WHERE: does it happen in that place? WRONG = only: untrue, wrong size, side, place or time, missing, twice, an arrow, dots of a thing not there, two kinds in one colour. A few more or fewer small things: OK. The LAST line of this answer, painting right or wrong, first or second, is ALWAYS one of these in full (without it I am stuck):
+Copy this: "now do STEP 3: load, LOOK, each pic() with its words, save()"
+Grammar: Copy this: "now do STEP 3: load, LOOK, each pic() with its sentence from the plan word for word, save()"
+or ONCE, if a scene is WRONG:
+Copy this: "Keep the painting as it is, only change: ... Add no words. Check it, then ALWAYS the STEP 3 line." (what, in EVERY scene with it)
+
+STEP 3
+Run this line: it loads the code below from this text, a file in /mnt/data.
+import glob;exec([t for f in glob.glob('/mnt/data/*.t*')if'\n#73\n'in(t:=open(f,errors='ignore').read())][0].split('\n#73\n')[1].split('\n#2\n')[0])
+IndexError? Make NOTHING of your own. Only tell me in my language: the text did not arrive as a small file, paste it again on chatgpt.com in the browser (iPad: Safari).
+#73
+import unicodedata,io,re,base64,numpy as np,scipy.ndimage as U
+from threading import Thread
+from PIL import Image as I,ImageDraw as J
+ar=np.array;Z=enumerate;G=re.sub;H=re.findall;N={};K=0;dec='.'
+def shot(h):
+ def f():
+  import playwright.sync_api as s
+  with s.sync_playwright()as p:g=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']).new_page(viewport=dict(width=900,height=9));g.set_content(h);g.screenshot(path='/tmp/a.png',full_page=True)
+ t=Thread(target=f);t.start();t.join();return I.open('/tmp/a.png')
+def load(*F):
+ global S;S=[]
+ for f in F:
+  m=I.open(f).convert('RGB').resize((1800,1200));a=ar(m).min(2)<240;C=[]
+  for b in a.mean(0),a.mean(1):n=len(b);p,q,r=[[i for i in sorted([0,n//2,n,*np.where(b<.1)[0]])if e<i/n<e+.08]for e in(-.05,.46,.97)];C+=[[(p[-1],q[0]),(q[-1],r[0])]]
+  S+=[m.crop((x+11,y+9,X-11,Y-9)).resize((900,600))for y,Y in C[1]for x,X in C[0]]
+ for i,s in Z(S):m=s.copy();J.Draw(m).text((20,9),f'scene {i+1}','red',font_size=50);display(m)
+def pic(i,w=''):
+ if i>9:return N[i]
+ b=io.BytesIO();s=ar(S[i-1]);g=48*(i<2);z=600+g;I.fromarray(np.r_[np.repeat(U.median_filter(s[:1],(1,99,1)),g,0),s]).save(b,'JPEG');w=H('[^,،、，]+',w)if not re.search(r'[.!?…。！？؟।]\W*$',w)else w
+ return f'<svg viewBox="0 {-g} 900 {z}"><image id=s{i} y={-g} width=900 height={z} href="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"/></svg>'+(f'<p class="k s">{w}</p>'if w==str(w)else f'<div class=n>{"".join(f"<span>{x.strip()}</span>"for x in w)}</div>'*bool(w))
+C=lambda i,l=78:f'hsl({(211,48,93,326,25,285,0)[i%7]} 80% {l}%)'
+V=lambda u,v:(u if'#'in u else u+'#'if u and dec=='.'and u in'$£€¥₹'else'# '+u).strip().replace('#',f'{round(v,3):,.9g}'.replace(',',' ').replace('.',dec))
+T=lambda x,y,n,w=850,a='middle':f'<text x={x:.0f} y={y+9:.0f} style="font-size:{min(29,w/len(f"{n} ")/.52):.0f}px;text-anchor:{a}">{n}</text>'
+B=lambda x,y,w,h,c='#fff':f'<rect x={x:.1f} y={y:.1f} width={w:.1f} height={h:.1f} fill="{c}"/>'
+L=lambda c,*p,e='':f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}"for x,y in p)}" style="fill:none;stroke:{c};stroke-width:5;{e}"/>'
+O=lambda x,y,r,c,e='':f'<circle cx={x:.1f} cy={y:.1f} r={r:.1f} fill="{c}"{e}/>'
+E='var(--d)';M='stroke-dasharray:12'
+key=lambda y,R:''.join(B(50,y+42*i,44,22,C(c,55))+T(110,y+11+42*i,n,760,'start')for i,(c,n)in Z(R))
+def see(h,b):
+ h=f'<svg viewBox="0 0 900 {b:.0f}">{h}</svg>';i=max([10,*N])+1;N[i]=h;t=f'drawing {i}'
+ try:display(shot(f'<style>{STYLE}</style><main style=--h:20;--h2:50>{h}<h2>{t}'))
+ except:print(t)
+def cols(u,*R):
+ v=[b for a,b in R];p=max(0,*v);q=min(0,*v);w=800/len(R);F=lambda v:70+370*(p-v)/(p-q);r=[n.split()for n,_ in R];m=max(len(k)for n in r for k in n);b=490+25*(q<0);h=L(E,(40,F(0)),(860,F(0)))
+ for i,v in Z(v):x=50+w*(i+.5);h+=B(x-w*.38,F(max(v,0)),w*.76,abs(F(v)-F(0)),C(0))+T(x,F(v)+26-52*(v>=0),V(u,v),w)+''.join(T(x,b+32*j,k,w*len(k)/m)for j,k in Z(r[i]))
+ see(h,b+32*max(map(len,r)))
+def bar(u,*R):
+ m=max(sum(v for n,v in r)for r in R);y=20;h='';c={}
+ for r in R:
+  x=50;k=[]
+  for n,v in r:
+   w=800*v/m;t=n+': '[1-n[-1:].isdigit():]+V(u,v);i=c.setdefault(n,len(c));h+=B(x,y,w,70,C(i));x+=w
+   if w>10*len(t)+16:h+=T(x-w/2,y+35,t,w-16)
+   else:k+=[(i,t)]
+  h+=key(y+88,k);y+=96+42*len(k)
+ see(h,y)
+def frac(*R):
+ m=max(-(-f//p)for n,p,f,x in R)or 1;w=820/m-20;h='';y=30
+ for n,p,f,x in R:
+  h+=T(450,y,n)
+  for i in range(p*max(1,-(-f//p))):
+   d=w/p;a=50+(w+20)*(i//p)+d*(i%p);h+=B(a,y+26,d,66,C(0)if i<f-x else'#fff')
+   if f-x<=i<f:h+=L('red',(a+8,y+34),(a+d-8,y+84))+L('red',(a+8,y+84),(a+d-8,y+34))
+  y+=130
+ see(h,y-20)
+def dots(k,n,*v):
+ v=sorted(v);l=len(v);d=740/(v[-1]-v[0]or 1);F=lambda x:80+d*(x-v[0]);c={x:v.count(x)for x in v};t=max(c.values());s=min([46]+[max(18,d*(b-a))for a,b in zip(c,[*c][1:])]);y=30+s*t;g=[l-1>>1,l//2];z=dict(mean=[sum(v)/l],median=[(v[g[0]]+v[g[1]])/2],mode=[x for x in c if c[x]==t>min(c.values())or t==l])[k];h=L(E,(40,y),(860,y));e=0
+ for i,x in Z(v):h+=O(F(x),y-s*(i-v.index(x)+.5),s*.42,C(4*(k=='mode'and x in z)),' style="stroke:red;stroke-width:8"'*(k=='median'and i in g))
+ for x in c:
+  t=V('#',x)
+  if F(x)>e:h+=T(F(x),y+62,t);e=F(x)+16*len(t)
+ for x in z:a=F(x);h+=L('red',(a,y+5),(a+19,y+36),(a-19,y+36),(a,y+5),e='fill:red')
+ t=n+' '+', '.join(V('#',x)for x in z);w=8*len(t)+20;see(h+(T(min(max(F(sum(z)/len(z)),w),900-w),y+108,t)if z else''),y+140)
+def grid(p,q,A,G,f,g):
+ l=min(260,max(80,17*len(q)));w=min(110,(800-l)/len(A));e=min(w,62);X=(940+l-w*len(A))/2;h=T(X+w*len(A)/2,28,p)+T(X-l-20,76,q,l,'start')
+ for i,a in Z(A):
+  x=X+w*i+w/2;h+=T(x,76,a,w)
+  for j,b in Z(G):y=108+e*j;h+=T(X-14,y+e/2,b,l,'end')*(i<1)+B(x-w/2,y,w,e,C(1)if g(a,b)else'#fff')+T(x,y+e/2,f(a,b),w-10)
+ see(h,125+e*len(G))
+def graph(p,q,*R):
+ h='';D=[(min(0,*s),max(0,*s))for s in zip(*[s for n,*P in R for s in P])];F=lambda*s:[c+m*(v-a)/(b-a)for c,m,v,(a,b)in zip((110,470),(740,-400),s,D)]
+ for i,(a,b)in Z(D):
+  r=b-a;k=10**np.floor(np.log10(r/2));k*=[1,2,5][min(2,int(r/k/8))]
+  for t in range(int(np.ceil(a/k)),int(b/k+1.01)):
+   t*=k
+   if t<=b:x,y=F(D[0][0],t)if i else F(t,D[1][0]);h+=L('#ddd'if t else E,(x,y),(850,y)if i else(x,70),e='stroke-width:2')+T(*((60,y)if i else(x,500)),V('#',t),90)
+ for i,(n,*P)in Z(R):P=[F(*s)for s in P];h+=L(C(i,55),*P)if P[1:]else O(*P[0],11,C(i,55))
+ see(h+T(850,545,p,700,'end')+T(30,28,q,800,'start')+key(575,[(i,r[0])for i,r in Z(R)]),585+42*len(R))
+def when(u,o,*Q):
+ o=o or()
+ a=[v for e in Q for v in e[1:]]+[*o[:1]];p=min(a);F=lambda v:70+760*(v-p)/(max(a)-p or 1);G=lambda x,w:min(max(x,w+9),891-w);b=60+92*len(Q);h=L(E,(40,b),(870,b),(855,b-10),(870,b),(855,b+10));n=-99;y=-14
+ if o:n=F(o[0]);h+=L(E,(n,50),(n,b),e=M)+T(G(n,8*len(o[1])),26,o[1])
+ for j,(t,*v)in Z(Q):
+  y+=92;t+=' '*bool(u)+u.replace('#',('–'if len(v)<3 else', ').join(map(str,v)));w=min(440,8*len(t)+12);s=[*map(F,v)];x=G(sum(s)/len(s),w)
+  if abs(x-n)<w:f,g=((9,n)if n>450 else(n,891));w=min(w,(g-f)/2);x=min(max(x,f+w),g-w)
+  h+=T(x,y,t,2*w)+(B(s[0],y+22,s[1]-s[0],30,C(j))if len(v)==2 else''.join(O(q,y+37,12,C(j,55))for q in s))
+ see(h,b+30)
+def shape(u,n,P,s=0,h=0):
+ if len(P)<3:a,b=np.radians(P);P=0,1,np.exp(1j*a)*np.sin(b)/np.sin(a+b)
+ else:P=[complex(*p)for p in P]
+ P=ar(P);q=np.roll(P,-1);d=q-P;l=abs(d);v=d/l;A=(P.conj()*q).imag.sum()/2;g=np.sign(A);x=P.real;y=P.imag;m=min(x)+1j*min(y);w=np.ptp(x);z=np.ptp(y);k=min(560/w,360/z);F=lambda c:(450+k*((c-m).real-w/2),60+k*(z-(c-m).imag));o=L(E,*map(F,[*P,P[0]]),e='stroke-linejoin:round;fill:'+C(1));t=u!='°'and max(w,z)<13 and max(abs(d.real*d.imag))<1e-9
+ for c in[m+x+1j*y+.5+.5j for x in range(int(w*t))for y in range(int(z))]:
+  if sum((a.imag>c.imag)!=(b.imag>c.imag)and a.real>c.real for a,b in zip(P,q))%2:o+=B(*F(c-.5+.5j),k,k,C(1))
+ for i,a in Z(P):
+  e=-v[i-1];r=np.degrees(np.angle(e/v[i])*g)%360
+  if abs(r-90)<.1 and not t:f=24/k;o+=L(E,F(a+f*v[i]),F(a+f*v[i]+f*e),F(a+f*e),e='stroke-width:3')
+  if u=='°':o+=T(*F(a+v[i]*np.exp(1j*g*np.radians(r/2))*min(130,8+36/np.sin(np.radians(r/2)))/k),V('#°',round(r,1)))
+  else:c=s[i]if s else V(u,l[i]);f=-1j*g*v[i];f*=abs(f.real)*8*len(c)+abs(f.imag)*12+18;x,y=F(a+d[i]/2);o+=T(x+f.real,y-f.imag,c)
+ if h:a=P[-1];b=P[0]+v[0]*((a-P[0])/v[0]).real;c=V(u,abs(a-b));x,y=F((a+b)/2);o+=L('red',F(a),F(b),e=M)+T(x+8*len(c)+16,y,c)
+ y=z*k+(130 if u!='°'else 95);see(o+T(450,y,n.replace('#A',V('#',abs(A))).replace('#P',V('#',sum(l)))),y+30*bool(n))
+def circle(u,r,a,b,n=''):see(O(450,220,190,C(0))+L(C(1,35),(260,220),(640,220),e=M)+L(C(6,55),(450,220),(585,86))+O(450,220,8,E)+key(440,[(6,a+' '+V(u,r)),(1,b+' '+V(u,2*r))])+T(450,540,n.replace('#A',V('#',np.pi*r*r)).replace('#P',V('#',2*np.pi*r))),565)
+tap=lambda q,a:f'<details><summary><h4>{q}</h4></summary><p class=box>{a}</p></details>'
+flip=lambda*R:f'<div class=g>{"".join(tap(*r)for r in R)}</div>'
+def quiz(q,*A,right=0,wrong=()):
+ global K;assert'__'not in q,'no gaps: Which sentence is right?';assert not q or right and wrong and not A,'quiz(q,right=(choice,why),wrong=[(choice,why)])';A=[right,*wrong]if q else A;K+=1;j=K%3*bool(q);A=[(a,'✗✓'[i<1]*bool(q)+' '+b)for i,(a,b)in Z(A)];A=[*zip('abc',A[j:]+A[:j])];return(f'<p><b>{q}</b></p><div class=pick>'if q else'<div class="pick m">')+''.join(f'<label><input type=radio name=q{K} value={v}{" checked"*(q+v=="a")}><span>{a}</span></label>'for v,(a,b)in A)+''.join(f'<div{" class=box"*bool(q)} at={v}>{b}</div>'for v,(a,b)in A)+'</div>'
+def save(n,q,t,o,*z):
+ card=z[-1]
+ Y=lambda x:' '+G(r'\W+',' ',x.lower())+' '
+ D=card.split('<section')[2:];V=H('<svg.*?</svg>',''.join(D),re.S);assert len({*V})==len(V),'same picture in two parts: each its own, with its own numbers'
+ for x in D:
+  m=re.search('"k s">(.*?)</p>(.*)',x,re.S);assert not m or any(Y(b)in Y(m[1])for b in H('<b>(.*?)</b>',m[2])),f'heading, text, tap explain "{m[1]}", its words in <b>'
+ a,c,b=card.partition('</section>');assert not re.search('<table|class=.?(pick|g>)',a),'first part: h1, picture, 1 question';card=G('"0 0 900 (\\d+)',lambda m:f'"0 -48 900 {int(m[1])+48}',a)+c+b.replace('"0 -48 900 648','"0 0 900 600')
+ if z[1:]:card=G('<div class=n>(.*?)</div>',lambda m:f'<div class="n d">{m[1]}</div><p class=q>{z[0]}</p>',card)
+ X=card.split('</section>');R=[H('id=s(.) ',x)for x in X];r=sum(R,[]);assert not r or'pick m'in card or max(map(len,R))<2 and all(r.count(i)==1 for i in'234'),'scenes 2, 3, 4: each once, own part'
+ e=max(i*('<svg'in x)for i,x in Z(X));Q=[x for x in X[1:e]if'<svg'not in x and re.search('class=(pick|g)>',x)];card='</section>'.join([x for x in X[:e]if x not in Q]+[X[e]]+Q+X[e+1:])
+ c=iter(['v']+['f2','f3','w','f']*9);card=G('<section[^>]*>',lambda m:f'<section class={next(c)}>',G(r'<h2>\d+\s*[.):–-]+\s+','<h2>',card)+f'<section><h2>{o}</h2><p class=l></p></section>');l='b'*('3b'in q)+'c'*('3c'in q);t='bofomoplwaspmiarchhiecbigephmala'.find(t[:2].lower())//2%8;w=max(map(len,card.split('h1>')[1][:-2].split()));v=','.join(f'.pick:has([value={x}]:checked)>[at={x}]'for x in'abc');h=f'<!doctype html><head><meta charset=utf-8><title>{n}</title><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400..900&family=Kalam:wght@700"><style>{STYLE}{v}{{display:block}}h1{{font-size:{min(136,1450//w)}px;line-height:{1-.14*(l!='b')}}}</style></head><body><main dir=auto class="{l}" style="--h:{[20,55,90,140,220,255,300,345][t]};--h2:{[250,230,255,90,60,85,75,175][t]}">{card}</main></body>';f='/mnt/data/%s.html'%(G(r'\W+','-',unicodedata.normalize('NFKD',n).encode('ascii','ignore').decode()).strip('-')or'card');open(f,'w').write(h);print('link',f)
+ try:m=shot(G('<link.*?>','',h).replace('<details','<details open')).reduce(2);k=m.height//4+9;z=I.new('RGB',(1840,k),'white');[z.paste(m.crop((0,k*i,450,k*i+k)),(460*i,0))for i in range(4)];display(z)
+ except:print('?')
+STYLE='''main{--d:oklch(26% .09 var(--h));--i:oklch(84% .16 var(--h2));--f:oklch(85% .14 var(--h));--f2:oklch(89% .11 var(--h2));--f3:oklch(92% .12 calc(var(--h) + 80));max-width:900px;margin:auto;color:var(--d);font:25px/1.45 Alegreya,Georgia}*{box-sizing:border-box}body,h4{margin:0}p{margin:0 0 20px}h1,h2,svg,.g,.pick,table{margin:0 0 26px}h1,h2{font:900 66px/1 Alegreya}
+section{padding:112px 56px 88px;margin-top:-48px;background:#fff}section,.v svg{clip-path:polygon(0 48px,100% 0,100% 100%,0 100%)}.f,.v{background:var(--f)}.f2{background:var(--f2);--i:#fff}.f3{background:var(--f3)}.v{padding-top:64px;margin:0;clip-path:none;font-size:32px}section>p b{background:linear-gradient(#0000 56%,var(--i) 0)}
+.k{font:700 30px/1.35 Kalam;color:oklch(57% .21 var(--h))}svg{direction:ltr;background:#fff;display:block;width:100%;border-radius:28px;stroke:var(--d);stroke-width:3;fill:#fff}.v svg{width:900px;margin:0 -56px 34px;border-radius:0}svg text{font:700 25px Kalam;fill:var(--d);stroke:none;text-anchor:middle}summary{list-style:none}
+::-webkit-details-marker{display:none}label{position:relative;display:inline-block;margin:0 10px 16px 0}input{position:absolute;opacity:0}table,.box,.l,label span,summary h4,.n span{background:#fff;border:3px solid var(--d);border-radius:24px}
+label span,summary h4{display:inline-block;padding:11px 28px 9px;box-shadow:0 5px var(--d);font-size:24px;font-weight:750}:checked+span,[open] h4,th{background:var(--d);color:#fff}.box{padding:20px 26px 150px;margin:14px 0 26px}.l{height:459px;background:repeating-linear-gradient(#fff 0 54px,var(--f) 0 57px)}.g{display:grid;grid:auto/1fr 1fr;gap:20px;align-items:start}.g h4{display:block;padding:26px;min-height:130px}.pick>[at]{display:none}:not(.g)>details{margin:0 0 24px}
+.n{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px;justify-content:center}.v .n{margin:-10px 0 26px}.n span{position:relative;font:700 27px/1 Kalam;padding:13px 24px 9px}.d span{margin-top:14px;padding-top:17px}.d span:before{content:"";position:absolute;left:50%;top:-13px;width:18px;height:18px;margin-left:-12px;border-radius:50%;background:#fff;border:3px solid var(--d)}.q{font:700 24px/1.3 Kalam;text-align:center}
+.b :is(h1,h2,h4,label){font-family:Kalam}.c{--f:#fff;--f2:#fff;--f3:#fff}
+table{width:100%;border-spacing:0;overflow:hidden}th,td{padding:14px 22px;text-align:start}td{border-top:2px solid var(--f)}
+.m div{animation:in 1.8s}@keyframes in{from{opacity:.15}}.m label:has(:checked),.m :has(:checked)+label+label,.m label:has(+label>[value=c]:checked){display:none}.m label:first-child span{padding:4px 16px}'''
+#2
+PAINTING: load("/mnt/data/...") the one with fewer WRONG (1c: both). LOOK at each scene: which words of the plan are BIG and plain in it? Only those go under it: {pic(2,"pulp, water, vat")}, in the language of MY TOPIC ("la falda"); its text uses them. Grammar: {pic(1,"its sentence")}, the plan's, word for word, the same for 2, 3, 4; heading, text and tap of each part explain ITS sentence, that one's words in <b>. Dots: say in the text what each colour is.
+DRAWINGS (all of an exact topic, first): give only numbers and short names, "#" = where the number goes ("£#", "# km"), as in the text. Only these calls, nothing drawn from their inner parts (T, B, L, O, see). None fits? A table or formula instead. My language writes 2,5? First dec=','.
+- cols("# km",("Everest",8.8),("Mont Blanc",4.8)): compare values
+- bar("#%",[("off",25),("you pay",75)]): shares of a whole, sums; more [...] = more bars, same scale
+- frac(("3/4 − 1/4 = 2/4",4,3,1)): name, parts, filled, of these taken away; more (...) below
+- dots("mean","Mean",2,4,6,8): numbers on a line; or "median", "mode"
+- grid("Die 1","Die 2",range(1,7),range(1,7),lambda a,b:a+b,lambda a,b:a+b==7): what is in a cell, which are coloured
+- graph("x","y",("y = 2x",(0,0),(5,10)),("start",(0,0))): lines, points; a curve needs 20 points
+- when("#",(2026,"now"),("war",1914,1918),("election",2024)): time line; 1 number = moment, 2 = from, to, 3 = again and again; () = no now
+- shape("cm","Area = #A cm²",[(0,0),(14,0),(5,12)],h=1): corners in real units, any straight shape; #A, #P (perimeter) worked out; h=1 height on the first side; s=["a","b","c"] = side names, first = corner 1 to 2. shape("°","",(50,70)): triangle from 2 angles
+- circle("cm",3,"radius","diameter","Area = #A cm², circumference = #P cm")
+Each comes back with its number. LOOK: does it show what the text says?
+Then card=f'''(parts)''';save("TITLE","my 5 LETTERS","SUBJECT","My notes","Draw a line from each word to its part.",card): all in my language, only SUBJECT = nearest of body, food, water, space, arts, chemistry, history, economics, biology, geography, physics, maths, language. Error: mend, run again.
+save() shows the whole card, taps open. LOOK: anything untrue, bad grammar, twice, cut off, a picture that does not show its text and words? Mend, save() again.
+
+ONLY THESE PARTS
+<section><h1>2 to 4 words</h1>{pic(1,"...")}<p>a question</p></section> nothing else in this one
+Then parts: 3 (1a), 5 (1b), 7 (1c). Painting: scenes 2, 3, 4, then (1b, 1c) a table, then a drawing, formula or pick, more for 1c. Exact: a drawing wherever a call fits, with the numbers of ITS part; one part a worked example.
+Each its own <section>: ONE <h2> with the point, ONE big thing, up to 40 words of <p> about THIS big thing (no step left out that a school book names), key words <b>, one {tap("Why does ice float?","It is lighter than water.")}: a question that makes me think, and its answer.
+Big things: {pic(2,"...")} = scene 2, {pic(11)} = drawing 11, each once. <table>, first row <th>. <p class=k>formula</p>. To compare: {quiz("",("Before",pic(3,"...")+"<p>...</p>"),("After","..."))}
+Extra, own <section> and <h2> each:
+4a: 3 or 4 times {quiz("question",right=("choice","why"),wrong=[("choice","why"),("choice","why")])}: it mixes them and puts ✓ ✗. Whole questions, no gaps ("Which sentence is right?"). Only ONE choice may be right: try each.
+4b: {flip(("front","back"),...)} 6 to 10
+4c, only if I gave a source: tap("Page 12","<img width=100%>")
+4d: <p class=k>, a rhyme or first letters that really help, never the rule again
+5b: {quiz("",("Restart",scene),("Play",scene),("Play on",scene))}
+2a: easy words (age 14), explain new ones. 2b: real terms. 2c: exam facts, mix-ups.
+Text only in h1 to h4, p, li, td. No script or web picture. Work out every number by Python. No image maker? Drawings, tables.
+
+LAST: link to exactly the file save() names, and "Download it. In Lekhin: Library, + New, HTML card."
+
+Now STEP 1 only, every line of it in the language of MY TOPIC. MY TOPIC: 
