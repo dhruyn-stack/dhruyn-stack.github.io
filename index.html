@@ -387,14 +387,16 @@ dialog { width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; 
     hook(f); clearInterval(early); if (url) early = setInterval(function () { hook(f); }, 60);     // listen for Escape before the page has fully loaded too
   }
   function mine() { return !!(history.state && history.state.over); }
-  function mark() { try { history.pushState({ over: 1 }, ''); steps = history.length; } catch (e) { /* fine */ } }
+  // one step for an open window; a step that is still there (window reopened at once, or the page reloaded) is used again
+  function mark() { if (mine()) { steps = steps || history.length; return; } try { history.pushState({ over: 1 }, ''); steps = history.length; } catch (e) { /* fine */ } }
   function open(url, title, cafe) {
     if (!over.showModal) { location.href = url; return; }
     over.classList.toggle('cafes', !!cafe); over.querySelector('.shut').hidden = false;
     show(url, title); document.documentElement.style.overflow = 'hidden';
-    if (!over.open) { over.showModal(); mark(); }
+    if (!over.open) { over.showModal(); if (!leaving) mark(); }     // still stepping back from the last window: its popstate below marks this one
   }
-  over.addEventListener('close', function () { show(''); document.documentElement.style.overflow = ''; if (mine()) { leaving = true; history.go(-1 - Math.max(0, history.length - steps)); } });
+  over.addEventListener('close', function () { if (over.open) return;     // opened again before this news arrived
+    show(''); document.documentElement.style.overflow = ''; if (mine()) { leaving = true; history.go(-1 - Math.max(0, history.length - steps)); } });
   addEventListener('popstate', function () {
     if (leaving) { leaving = false; if (over.open) mark(); return; }
     if (over.open && !mine()) over.close();
