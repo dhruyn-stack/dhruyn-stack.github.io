@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lekhin Notes · Privacy Policy</title>
-<meta name="description" content="How Lekhin Notes handles your data: notes stay on your iPad; the app goes online only for the café, iCloud sync if you turn it on, Card Sync, files that cards use, videos you tap, and the Lekhin plugin if you link a chat app.">
+<meta name="description" content="How Lekhin Notes handles your data: notes stay on your iPad; the app goes online only for the café, iCloud sync if you turn it on, Card Sync, files that cards use, cards shared by link, videos you tap, and the Lekhin plugin if you link a chat app.">
 <link rel="canonical" href="https://lekhinnotes.com/privacy/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="../style.css">
@@ -13,13 +13,13 @@
 <main>
   <p class="kicker"><a href="../">Lekhin Notes</a></p>
   <h1>Privacy Policy</h1>
-  <p class="date">Last updated: 28 December 2026</p>
+  <p class="date">Last updated: 30 December 2026</p>
 
   <div class="box">
     <h2 class="first">The short version</h2>
     <ul>
       <li>Your notes stay on your iPad, and in your own iCloud if you turn on sync. We never see them.</li>
-      <li>The app goes online only for the <b>study café</b>, <b>iCloud sync</b> if you turn it on, <b>Card Sync</b> with your own computer, cards that use files from the web, videos you tap, and the <b>Lekhin plugin</b> if you link a chat app such as ChatGPT. The café server keeps your café name, avatar, buddies, chats, the cards you share and reports (the full list is in section 2). The plugin server keeps a card only until your iPad picks it up (section 3).</li>
+      <li>The app goes online only for the <b>study café</b>, <b>iCloud sync</b> if you turn it on, <b>Card Sync</b> with your own computer, cards that use files from the web, <b>cards shared by link</b>, videos you tap, and the <b>Lekhin plugin</b> if you link a chat app such as ChatGPT. The café server keeps your café name, avatar, buddies, chats, the cards you share and reports (the full list is in section 2). The plugin server keeps a card only until your iPad picks it up (section 3). A card you share by link stays on our link server for 1 month (section 4).</li>
       <li>No ads. No tracking. We never sell or share your data for advertising.</li>
     </ul>
   </div>
@@ -33,7 +33,7 @@
   <p>The camera is used only when you take a photo or scan a page into a notebook. The microphone is used only when you record a voice note, or when you switch voice on in a private café.</p>
   <p><b>Card Sync</b> with your own computer works over your Wi-Fi, straight between your devices. It never passes through our server. It is protected by the pairing code and encrypted on the way.</p>
   <p><b>Cards from the web:</b> a card you add, or one your linked ChatGPT sends you, can use files on the internet (fonts, pictures, chart tools). When a card is added, and each time it changes, the app runs it once, out of sight, for up to 2 minutes, to download those files. During that run the card's own code can reach public websites, so those sites (and any tracking code inside the card) see your device's internet address. The card's code sees only that card, nothing else in the app. After that the card works with no internet, and links inside it do nothing. A YouTube video's picture is downloaded in that run; the video plays from YouTube or Vimeo only when you tap it, and their own privacy policy applies while it plays.</p>
-  <p><b>Cards from friends never use the internet:</b> not when the app checks them, not when you open them and not after you save them. A YouTube or Vimeo video in one plays only after you say yes.</p>
+  <p><b>Cards you receive in the café never use the internet:</b> not when the app checks them, not when you open them and not after you save them. A YouTube or Vimeo video in one plays only after you say yes.</p>
 
   <h2>2. What the study café keeps on our server</h2>
   <p>When you first open the café, the app makes an <b>anonymous café account</b>: no email, no phone number, no password. The café server (Supabase, hosted in Mumbai, India) keeps:</p>
@@ -67,50 +67,65 @@
   <p><b>How long:</b> a card's content is deleted as soon as your iPad picks it up. The rest of its record (title, size, times), and any card not picked up, go after 7 days; half-sent cards after 1 day; link codes after 1 minute; link keys when they run out; everything about your iPad's Library at once when you unlink (see Stop); the counts after 2 days. Your iPad's Library id goes after 30 days without use if no chat app is linked, and after 90 days without use in any case. Things that have run out stop working at once and are removed at the next clean-up, which runs every 6 hours. The Library page for web browsers (plugin.lekhinnotes.com/library) keeps its cards on our server until you tap Remove, 7 days at most, and the page's Library is deleted with everything in it after 30 days without use.</p>
   <p><b>Stop:</b> in Lekhin, tap the page icon at the top of the Library, then <b>Unlink ChatGPT</b>. That stops every linked chat app at once and deletes everything our server keeps for your iPad's Library: its id, link keys and codes, and any card still waiting there. Cards already in Lekhin stay on your iPad. If your iPad is offline at that moment, Lekhin forgets the link on the iPad straight away, and our server removes the rest after 90 days without use. You can also email us to have it deleted.</p>
 
-  <h2>4. Who else handles the data</h2>
+  <h2>4. Cards shared by link</h2>
+  <p>This part starts with Lekhin 1.3.1. When you hold a card in your Library and choose <b>Share card…</b> › <b>Share a link</b>, the app sends that one card to our link server (run by Cloudflare, reached through card.lekhinnotes.com) and gives you a link to it. Everyone who has the link can open a copy of the card in Lekhin. What you wrote, drew or recorded on the card does not go along. You need no account, and nothing in the link shows who made it. If you choose <b>Send as a file</b>, nothing goes to our server. The link server keeps:</p>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr><td>The card: its HTML, the name you see on it, its size, and the time its link ends</td><td>To give it to the people who open the link</td></tr>
+    <tr><td>Used once to make the link and not kept: a scrambled form (a hash) of the number your iPad gave this card</td><td>So each student's copy of a card has a link of its own, and yours stays the same when you share the card again</td></tr>
+    <tr><td>How many different people reported it, and when</td><td>So we can look at it, and stop its link if it breaks the rules</td></tr>
+    <tr><td>A scrambled form (a hash) of the internet address each new link and each report came from, never the address itself</td><td>To stop misuse, and so that one person can't stop a link by reporting it again and again</td></tr>
+    <tr><td>For a card we removed: a check number made from its file, not the card</td><td>So the same card can't be shared by link again</td></tr>
+  </table>
+  <p><b>How long:</b> a link works for 1 month (30 days) from the last time the card was shared. Then the card is deleted from the link server by itself. Its name and the rest of its record, scrambled addresses older than 2 days, and reports older than 60 days go at the next clean-up, which runs each time someone makes a new link. Deleting the card in your Library does not end its link: to have it deleted sooner, email us the link.</p>
+  <p><b>When you open a link:</b> the app downloads that one card and nothing else, and we keep no record of who opened it. The card then waits under <b>Received cards</b> in your Library until you save it to your notes or delete it. It runs like a card you add yourself (see "Cards from the web" in section 1), so open links only from people you trust. Without Lekhin, the link shows a page that says how to get the app. That page has no cookies and does not show the card.</p>
+
+  <h2>5. Who else handles the data</h2>
   <ul>
     <li><b>Supabase</b> stores the café data above and passes live café updates. It also runs the plugin server, which holds the cards on their way to your iPad.</li>
     <li><b>LiveKit</b> passes voice in private cafés, live only.</li>
-    <li><b>Google</b> (Gmail) carries the report emails to us (see section 9).</li>
-    <li><b>Cloudflare</b> serves plugin.lekhinnotes.com and passes requests to the plugin server. Like any website host, it sees your device's internet address while it connects. It passes the address on to the plugin server, which keeps only a scrambled form of it, for 2 days at most, to count requests (section 3).</li>
+    <li><b>Google</b> (Gmail) carries the report emails to us (see section 10).</li>
+    <li><b>Cloudflare</b> serves plugin.lekhinnotes.com and passes requests to the plugin server. Like any website host, it sees your device's internet address while it connects. It passes the address on to the plugin server, which keeps only a scrambled form of it, for 2 days at most, to count requests (section 3). It also runs the link server and stores the cards shared by link (section 4).</li>
     <li><b>Google Fonts</b> sends the Pine &amp; Page café its two fonts (Inter and Shantell Sans) when you open that café. Google sees a normal download request from your device; no café data goes there, and Google's own privacy policy applies to it.</li>
   </ul>
-  <p>Supabase, LiveKit, Cloudflare and Gmail handle the data only to run the café and the plugin for us, and protect it at least as well as this policy says. Like any internet service, Supabase, LiveKit, Cloudflare and Google Fonts see your device's internet address while you are connected. We use no analytics, advertising or tracking services.</p>
+  <p>Supabase, LiveKit, Cloudflare and Gmail handle the data only to run the café, the plugin and the links for us, and protect it at least as well as this policy says. Like any internet service, Supabase, LiveKit, Cloudflare and Google Fonts see your device's internet address while you are connected. We use no analytics, advertising or tracking services.</p>
 
   <p><b>Purchases.</b> Lekhin Pro is bought through Apple's App Store. Apple handles the payment; we never see your name, card or payment details. Whether you have Lekhin Pro is checked with Apple on your iPad and stays on your iPad. It is not sent to our servers or linked to your café account.</p>
 
-  <h2>5. How long we keep it</h2>
+  <h2>6. How long we keep it</h2>
   <ul>
     <li>Café data stays until you delete your café account. Then it is removed straight away.</li>
     <li>Plugin cards: until your iPad picks them up, 7 days at most (section 3).</li>
-    <li>Reports are kept for up to 12 months after we have dealt with them, so we can act on repeat abuse. When an account is deleted, its id is taken off the report's own fields for who reported and who was reported. The chat lines saved with a report keep the café names, account ids and messages in them. Our safety log of reports, mutes and bans, and the report emails (section 9), keep their copy (café names, account ids and the last messages). All of these stay for the same 12 months, also after an account is deleted.</li>
+    <li>Cards shared by link: 1 month from the last time they were shared (section 4).</li>
+    <li>Reports are kept for up to 12 months after we have dealt with them, so we can act on repeat abuse. When an account is deleted, its id is taken off the report's own fields for who reported and who was reported. The chat lines saved with a report keep the café names, account ids and messages in them. Our safety log of reports, mutes and bans, and the report emails (section 10), keep their copy (café names, account ids and the last messages). All of these stay for the same 12 months, also after an account is deleted.</li>
   </ul>
 
-  <h2>6. Delete your data</h2>
+  <h2>7. Delete your data</h2>
   <ul>
     <li><b>In the app:</b> Library › More › <b>About &amp; privacy</b> › <b>Delete my café account</b>. Or inside the café: tap yourself › Change my name › <b>Delete my café account</b>.</li>
     <li><b>The plugin:</b> in Lekhin, tap the page icon at the top of the Library, then <b>Unlink ChatGPT</b>. That stops every linked chat app and deletes everything the plugin server holds for your Library.</li>
+    <li><b>Cards shared by link:</b> they go by themselves after 1 month. To have one deleted sooner, email us its link.</li>
     <li><b>By email:</b> write to <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a> and we delete it within 30 days.</li>
     <li>Your notes on the iPad are yours: delete them in the app, or delete the app.</li>
     <li>Deleting the app does not delete your café account. Use <b>Delete my café account</b> first.</li>
-    <li>Cards, notes and messages you sent stay on the other student's iPad after you delete your account.</li>
+    <li>Cards, notes and messages you sent stay on the other student's iPad after you delete your account, and so do copies of a card you shared by link.</li>
   </ul>
 
-  <h2>7. Children</h2>
+  <h2>8. Children</h2>
   <p>The café is for students aged 13 and older. Lekhin Notes is not made for children under 13, and we do not knowingly keep data from them. If you think a child under 13 uses the café, email us and we will delete the account. The plugin is for the same ages, and you must also be old enough to use your chat app under its own rules.</p>
 
-  <h2>8. Safety in the café</h2>
+  <h2>9. Safety in the café</h2>
   <p>Students agree to the café rules before they join. Every profile and chat has <b>Report</b> and <b>Block</b>. We read reports within 24 hours and remove people who break the rules.</p>
 
-  <h2>9. Your rights, and how your data is kept safe</h2>
+  <h2>10. Your rights, and how your data is kept safe</h2>
   <ul>
     <li><b>Your rights:</b> you can ask us to show you the café or plugin data we keep about you, to correct it, or to delete it. Email <a href="mailto:support@lekhinnotes.com">support@lekhinnotes.com</a> and we answer within 30 days. If you are not happy with our answer, you can complain to the data protection authority where you live. In India that is the Data Protection Board of India (Digital Personal Data Protection Act, 2023). In the EU or the UK it is your national data protection authority (GDPR).</li>
-    <li><b>How it is protected:</b> everything the app sends to the café server, to the plugin server and to LiveKit is encrypted on the way. The server's rules let each student read only what is meant for them: only you and your buddy can read your buddy chat, only the members of a private café can read its chat and cards, and nobody else can read your reports or blocks.</li>
-    <li><b>Where it is kept:</b> café data is on Supabase's servers in Mumbai, India, and plugin data on Supabase's servers in Tokyo, Japan. Voice goes through LiveKit, whose servers may be outside India.</li>
-    <li><b>Google:</b> when someone is reported, blocked, muted or banned, the café server emails us the details (café names and account ids, and for a report the last messages of that chat) through a small Google Apps Script in our own Google account. So Google's Gmail handles those emails.</li>
+    <li><b>How it is protected:</b> everything the app sends to the café server, to the plugin server, to the link server and to LiveKit is encrypted on the way. The server's rules let each student read only what is meant for them: only you and your buddy can read your buddy chat, only the members of a private café can read its chat and cards, and nobody else can read your reports or blocks.</li>
+    <li><b>Where it is kept:</b> café data is on Supabase's servers in Mumbai, India, and plugin data on Supabase's servers in Tokyo, Japan. Cards shared by link are on Cloudflare's servers, which may be in any country. Voice goes through LiveKit, whose servers may be outside India.</li>
+    <li><b>Google:</b> when someone is reported, blocked, muted or banned, the café server emails us the details (café names and account ids, and for a report the last messages of that chat), and when a card shared by link is reported, the link server can email us its link and name, through a small Google Apps Script in our own Google account. So Google's Gmail handles those emails.</li>
   </ul>
 
-  <h2>10. Changes</h2>
+  <h2>11. Changes</h2>
   <p>If this policy changes, we update this page and the date at the top.</p>
 
   <p class="foot"><a href="../support/">Lekhin Notes support</a> · <a href="../terms/">Terms</a></p>
